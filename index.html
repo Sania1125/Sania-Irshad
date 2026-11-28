@@ -13,12 +13,99 @@
 .navlinks a:hover{color:var(--accent)}
 @media(max-width:800px){.projects,.artifact-grid{grid-template-columns:1fr}.navlinks{gap:10px 18px;justify-content:flex-end;flex-wrap:wrap}.navlinks .btn{padding:5px 9px}}
 @media(max-width:460px){nav{height:auto;min-height:82px;padding-top:12px!important;padding-bottom:12px!important}.navlinks{column-gap:12px}.navlinks .btn{padding:0;border:0}.brand{flex-shrink:0}}
+
+:root {
+  --bg:#f4f3ec; --panel:#fffef7; --text:#19221a; --muted:#46564a;
+  --accent:#c9fd72; --line:#ccd3c3; --forest:#16271d; --evergreen:#294632;
+  --display:Georgia, 'Times New Roman', serif;
+}
+html{scroll-padding-top:116px}
+body{font-family:Arial, sans-serif;background:var(--bg)}
+.wrap{max-width:1320px;padding-inline:clamp(20px,5.3vw,82px)}
+header{background:#f4f3ecf5;border-color:#d7dccf}
+nav{height:74px}
+.brand{font:700 21px var(--display);letter-spacing:-.6px;white-space:nowrap}
+.brand span{color:#4b6840}
+.navlinks{gap:clamp(12px,2.3vw,31px);font-size:14px;font-weight:600}
+.navlinks a:hover{color:#3d602e}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #587a39;outline-offset:4px}
+.btn,button{border-radius:5px}
+nav .btn{border-color:#9da991;padding:8px 15px}
+.hero-shell{background:var(--forest);color:#f4f5e5;position:relative;overflow:hidden}
+.hero-shell::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 36%,#385039 0,transparent 56%);opacity:.75}
+.hero{position:relative;min-height:640px;grid-template-columns:1fr 1.14fr;gap:clamp(24px,5vw,75px);padding-block:64px 72px}
+.hero h1{font:400 clamp(52px,7vw,104px)/.94 var(--display);letter-spacing:-.075em;margin:23px 0}
+.hero h1 em{color:var(--accent);font-weight:400;display:block;white-space:nowrap}
+.hero .eyebrow,.visual .eyebrow{color:var(--accent)}
+.eyebrow{color:#3d593c;letter-spacing:.12em;font:700 .75rem/1.4 Arial,sans-serif;text-transform:uppercase}
+.hero .lead{color:#cbd7c7;font-size:1.05rem;max-width:440px}
+.hero .location,.hero .muted,.hero .viz-controls label{color:#c2d1bf}
+.hero .btn{border-color:#82947f;color:#f4f5e5}
+.hero .btn.primary{color:#1a2b1a;border-color:var(--accent)}
+.hero :focus-visible{outline-color:var(--accent)}
+.visual{isolation:isolate;background:#14251c;border:1px solid #597059;border-radius:14px;padding:20px 22px 15px;box-shadow:0 9px 0 -1px #293f2d,0 10px 0 #4a604a,0 28px 54px #08160db0}
+.visual canvas{height:390px;background:radial-gradient(ellipse at 50% 51%,#344e32 0,transparent 66%),linear-gradient(#a5c39b12 1px,transparent 1px),linear-gradient(90deg,#a5c39b12 1px,transparent 1px);background-size:auto,27px 27px,27px 27px;border-radius:6px}
+.visual .viz-meta{border:0;padding:0 0 9px;gap:12px;align-items:center;color:#c6d5c0;flex-wrap:wrap}
+.visual .viz-controls{border-top:1px solid #455a43;padding-top:12px}
+.visual .viz-controls label{white-space:nowrap}
+.visual .viz-controls button{color:#f4f5e5;border-color:#789171}
+.visual p{margin:8px 0 0}
+.actions{gap:10px;margin-bottom:19px}
+section{padding-block:76px}
+h2{font:400 clamp(40px,5.25vw,72px)/1.02 var(--display);letter-spacing:-.057em}
+h3{font:400 clamp(23px,2.2vw,30px)/1.14 var(--display);letter-spacing:-.035em}
+.section-head{border-top:1px solid var(--line);padding-top:14px}
+#projects .section-head{gap:16px;margin-bottom:25px;border-top:0;padding-top:0}
+.filters{gap:7px}
+.filters button{border-color:#adb6a7;color:#344634}
+.filters button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:white}
+.filters button:hover,.btn:hover{border-color:#4b7840}
+.projects,.artifact-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{min-width:0;background:var(--panel);border:1px solid #cbd3c3;border-radius:10px;box-shadow:0 5px 0 -1px #d9ddcf,0 6px 0 #cbd3c3,0 10px 18px #2437250a;padding:26px}
+.card:hover{border-color:#7d9774}
+.card p{margin:10px 0 17px}
+.card .repo{border-color:#699363;color:#294a2a;font-weight:700;margin-top:14px}
+.card .repo:hover{color:#172c18;border-color:#172c18}
+.card .chip,.chip{border-color:#cbd3c3;color:#3f553f}
+#projects .card.featured,#projects .card.simulator-feature{grid-column:span 1;min-height:0}
+#projects .card.featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;padding:clamp(22px,4vw,45px);background:var(--evergreen);color:#f7fae9;border-color:var(--evergreen);box-shadow:0 5px 0 #1b3525,0 12px 21px #24372523}
+.featured .eyebrow,.featured .repo{color:var(--accent)}
+.featured p,.featured .chip{color:#e0e8da}
+.featured .chip{border-color:#779174}
+.featured h3{font-size:clamp(32px,4vw,55px);max-width:650px;line-height:1}
+.model-figure{margin:0;display:grid;isolation:isolate;min-height:220px;align-content:center;gap:11px;background:#1c3426;border:1px solid #668361;padding:clamp(15px,3vw,28px);border-radius:8px;box-shadow:0 6px 0 #13301b,0 7px 0 #52734f;transform:perspective(850px) rotateY(-5deg) rotateX(3deg)}
+.model-figure figcaption{color:#d6e4ce;font-size:14px}
+.model-figure strong{display:block;font-weight:600;color:#f2f8dd}
+.model-figure div{padding:8px 12px;background:#324f36;border:1px solid #668361;border-radius:4px;font-size:14px}
+.model-figure div:last-of-type{background:var(--accent);border-color:var(--accent);color:#17291a}
+.model-figure div:last-of-type strong{color:inherit}
+#projects .simulator-feature{background:#e5edda}
+#artifacts{padding-top:42px}
+#about .about-grid{gap:clamp(25px,5vw,70px)}
+.education{border-left-color:#587b47}
+.study-panel{box-shadow:0 6px 0 #d7ddcf;background:var(--panel)}
+.study-tabs button[aria-selected=true]{border-color:#55754a;background:#e3ecd9;color:var(--text)}
+.equation{color:#315930}
+.contact{background:#dfe9d5;border-color:#aabda0;box-shadow:0 6px 0 #bfd0b5}
+.contact .btn.primary{background:var(--forest);border-color:var(--forest);color:#f7f8ed}
+#copy-status{color:#345632}
+@media(max-width:1000px){.projects,.artifact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.visual canvas{height:320px}}
+@media(max-width:760px){.hero{min-height:0;grid-template-columns:1fr;padding-block:48px 40px}.hero h1{font-size:clamp(50px,10vw,74px)}.hero .visual{max-width:none;width:100%}.visual canvas{height:clamp(245px,58vw,385px)}section{padding-block:52px}.navlinks{gap:7px 13px}.navlinks .btn{padding:4px 7px}.model-figure{transform:none}}
+@media(max-width:570px){.projects,.artifact-grid,#projects .card.featured{grid-template-columns:1fr}.visual{padding-inline:13px}.navlinks{font-size:13px}.hero h1{letter-spacing:-.06em}.hero .lead{font-size:1rem}.card{padding:21px}}
+@media(prefers-reduced-motion:reduce){.model-figure{transform:none}}
 </style></head><body>
-<a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#">Sania<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#artifacts">Artifacts</a><a href="#learning">Learning</a><a class="btn" href="#contact">Let's connect</a></div></nav></header>
-<main id="main"><div class="hero wrap"><div><div class="eyebrow">Mathematics · Data · Artificial intelligence</div><h1>Hi, I'm Sania.<br>Curiosity,<br><em>in every dimension.</em></h1><p class="lead">A BS Mathematics student exploring how mathematical thinking can make sense of data, uncertainty, and real-world decisions.</p><div class="actions"><a class="btn primary" href="#projects">Explore my work</a><a class="btn" href="https://github.com/Sania1125" target="_blank" rel="noopener noreferrer">GitHub</a></div><div class="location">BZU, Multan · Pakistan</div></div><div class="visual"><canvas id="tesseract" role="img" aria-label="Interactive projection of a rotating four-dimensional hypercube. Drag to rotate; adjust the fourth-dimensional rotation with the slider."></canvas><div class="viz-meta"><span>01 / THE FOURTH DIMENSION</span><span>16 vertices · 32 edges</span></div><div class="viz-controls"><label for="dimension">4D rotation</label><input id="dimension" aria-label="Fourth-dimensional rotation" type="range" min="0" max="6.28" step="0.01" value="0.7"><button id="motion" aria-pressed="false">Pause</button></div><p class="muted" style="font-size:13px">Drag to explore a tesseract, projected from 4D into 3D.</p></div></div>
-<div class="wrap"><div class="strip"><span><strong>BS Mathematics</strong> / BZU Multan</span><span><strong>Current focus</strong> / Financial mathematics & ML</span><span><strong>Approach</strong> / Learn. Build. Reflect.</span></div></div>
-<section id="about" class="wrap"><div class="about-grid"><div><div class="eyebrow">01 / A little about me</div><h2>Mathematical foundations.<br>Practical curiosity.</h2><p>I'm Sania Irshad, pursuing a Bachelor of Science in Mathematics at Bahauddin Zakariya University, Multan. I enjoy connecting quantitative reasoning with practical problems in finance, data, and technology.</p><p>I'm building my knowledge through coursework and hands-on projects, with a particular interest in financial risk, inventory analysis, and applications of generative AI.</p><div class="chips"><span class="chip">Analytical reasoning</span><span class="chip">Attention to detail</span><span class="chip">Continuous learning</span></div></div><div><article class="education"><div class="eyebrow">September 2023 — Present</div><h3>BS Mathematics</h3><p>Bahauddin Zakariya University<br>Multan, Pakistan</p><p>Developing a foundation in mathematical modelling, statistical reasoning, and systematic problem-solving.</p></article><article class="education" style="margin-top:32px"><div class="eyebrow">Beyond the classroom</div><h3>CASPAM Welfare Society</h3><p>Active member, as listed in my internship-era CV, from February 2024.</p></article></div></div></section>
-<section id="projects" class="wrap"><div class="section-head"><div><h2>Projects</h2></div><div class="filters" aria-label="Filter projects"><button aria-pressed="true" data-filter="all">All work</button><button aria-pressed="false" data-filter="ml">Machine learning</button><button aria-pressed="false" data-filter="ai">Generative AI</button><button aria-pressed="false" data-filter="finance">Finance &amp; stochastic calculus</button><button aria-pressed="false" data-filter="tools">Software &amp; study tools</button></div></div><div class="projects"><article class="card featured" data-category="ml"><span class="eyebrow">Machine learning</span><h3>Supply Chain &amp; Stockout Risk Intelligence Platform</h3><p>A coursework prototype exploring seven-day inventory-shortfall risk using historical sales and inventory data, with a Flask interface for predictions and analytics.</p><div class="chart" aria-hidden="true"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:60%"></i><i style="height:96%"></i><i style="height:73%"></i></div><small>Decorative inventory pattern · not model results</small><p>Focus: feature engineering, chronological evaluation, class imbalance, and honest interpretation of model performance. Uses synthetic data and a derived target; it is an academic prototype.</p><div class="chips"><span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">Flask</span></div><a class="repo" href="https://github.com/Sania1125/fmcg-stockout-prediction-using-machine-learning-" target="_blank" rel="noopener noreferrer">View project on GitHub</a></article><article class="card" data-category="finance"><span class="eyebrow">Stochastic calculus</span><h3>Stock Price Scenario Simulator</h3><p>Simulates possible OGDC stock-price paths using geometric Brownian motion and historical Pakistan Stock Exchange prices. Explore percentile bands, terminal prices and simulated downside risk.</p><div class="chips"><span class="chip">Monte Carlo</span><span class="chip">GBM</span></div><div class="card-links"><a class="repo" href="artifacts/stock-price-simulator.html">Run simulator</a><a class="repo" href="#stock-report">Project report</a></div></article>
+<a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#main">Sania Irshad<span>.</span></a><div class="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#artifacts">Artifacts</a><a href="#learning">Learning</a><a class="btn" href="#contact">Let's connect</a></div></nav></header>
+<main id="main"><div class="hero-shell"><div class="hero wrap">
+  <div><div class="eyebrow">BS Mathematics · BZU Multan</div><h1>Sania Irshad<em>Mathematics</em></h1><p class="lead">I use mathematical models to explore uncertainty, predict inventory shortages, and build tools for students.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="#artifacts">View artifacts</a></div><div class="location">Bahauddin Zakariya University · Multan, Pakistan</div></div>
+  <div class="visual">
+    <div class="viz-meta"><strong class="eyebrow">Tesseract projection</strong><span>16 vertices · 32 edges</span></div>
+    <canvas id="tesseract" role="img" aria-label="Interactive perspective projection of a four-dimensional hypercube. Drag to rotate it or use the 4D angle slider."></canvas>
+    <div class="viz-controls"><label for="dimension">4D angle</label><input id="dimension" type="range" min="0" max="6.28" step="0.01" value="0.7"><button id="motion" aria-pressed="false">Pause</button></div>
+    <p class="muted">Drag to change the viewpoint. Move the slider to rotate in the fourth dimension.</p>
+  </div>
+</div></div>
+
+<section id="projects" class="wrap"><div class="section-head"><div><h2>Projects</h2></div><div class="filters" aria-label="Filter projects"><button aria-pressed="true" data-filter="all">All work</button><button aria-pressed="false" data-filter="ml">Machine learning</button><button aria-pressed="false" data-filter="ai">Generative AI</button><button aria-pressed="false" data-filter="finance">Finance &amp; stochastic calculus</button><button aria-pressed="false" data-filter="tools">Software &amp; study tools</button></div></div><div class="projects"><article class="card featured" data-category="ml"><div><span class="eyebrow">Machine learning</span><h3>Supply Chain &amp; Stockout Risk Intelligence</h3><p>A seven-day stockout warning system for FMCG warehouses, built with Python, Scikit-learn and Flask. The coursework prototype uses synthetic sales and inventory data.</p><div class="chips"><span class="chip">Binary classification</span><span class="chip">Chronological evaluation</span></div><a class="repo" href="https://github.com/Sania1125/fmcg-stockout-prediction-using-machine-learning-" target="_blank" rel="noopener noreferrer">View project on GitHub</a></div><figure class="model-figure"><figcaption>How a stockout warning is generated</figcaption><div><strong>Sales and stock history</strong> Product and warehouse records</div><div><strong>Classification model</strong> Recent inventory and demand features</div><div><strong>Seven-day risk alert</strong> Prioritize products for review</div></figure></article><article class="card simulator-feature" data-category="finance"><span class="eyebrow">Stochastic calculus</span><h3>Stock Price Scenario Simulator</h3><p>Simulates possible OGDC stock-price paths using geometric Brownian motion and historical Pakistan Stock Exchange prices. Explore percentile bands, terminal prices and simulated downside risk.</p><div class="chips"><span class="chip">Monte Carlo</span><span class="chip">GBM</span></div><div class="card-links"><a class="repo" href="artifacts/stock-price-simulator.html">Run simulator</a><a class="repo" href="#stock-report">Project report</a></div></article>
 <article class="card" data-category="tools"><span class="eyebrow">Campus software</span><h3>SocietyFix Hostel</h3><p>A hostel maintenance portal for submitting room complaints, issuing reference numbers and managing follow-ups at a staff desk.</p><div class="chips"><span class="chip">Web app</span><span class="chip">Maintenance tracking</span></div><div class="card-links"><a class="repo" href="https://sania-societyfix-hostel.vercel.app/" target="_blank" rel="noopener noreferrer">Open hostel portal</a></div></article>
 <article class="card" data-category="ai"><span class="eyebrow">Generative AI</span><h3>Math Revision Coach</h3><p>A Zapier chatbot that offers worked examples, quizzes and solution feedback in simple English or Roman Urdu.</p><div class="chips"><span class="chip">Zapier</span><span class="chip">Revision chatbot</span></div><div class="card-links"><a class="repo" href="https://math-revision-coach.zapier.app/" target="_blank" rel="noopener noreferrer">Open revision chatbot</a></div></article>
 <article class="card" data-category="tools"><span class="eyebrow">Study automation</span><h3>Math Exam Coach</h3><p>An n8n form that lets students pick a mathematics topic and receive a worked example, hint or practice question.</p><div class="chips"><span class="chip">n8n</span><span class="chip">Practice workflow</span></div><div class="card-links"><a class="repo" href="https://sania-math-coach.app.n8n.cloud/form/math-exam-coach" target="_blank" rel="noopener noreferrer">Open practice form</a><a class="repo" href="#exam-workflow">Workflow file</a></div></article>
@@ -42,9 +129,10 @@
     <article class="card"><span class="eyebrow">Source code &amp; documentation</span><h3>FMCG Stockout Risk Pipeline</h3><p>Coursework repository for the seven-day inventory risk model and Flask application.</p><a class="repo" href="https://github.com/Sania1125/fmcg-stockout-prediction-using-machine-learning-" target="_blank" rel="noopener noreferrer">Browse source and documentation</a></article>
   </div>
 </section>
-<section id="learning" class="wrap"><div class="section-head"><div><div class="eyebrow">03 / Currently studying</div><h2>Where my curiosity leads.</h2></div><p class="muted">Four subjects. Many connections.</p></div><div class="study"><div class="study-tabs" role="tablist" aria-label="Current coursework" aria-orientation="vertical"><button id="tab-finance" role="tab" aria-controls="study-panel" aria-selected="true" data-topic="finance">01 &nbsp; Financial Mathematics</button><button id="tab-ml" role="tab" aria-controls="study-panel" aria-selected="false" tabindex="-1" data-topic="ml">02 &nbsp; Machine Learning</button><button id="tab-optimization" role="tab" aria-controls="study-panel" aria-selected="false" tabindex="-1" data-topic="optimization">03 &nbsp; Optimization Theory</button><button id="tab-ai" role="tab" aria-controls="study-panel" aria-selected="false" tabindex="-1" data-topic="ai">04 &nbsp; Generative AI</button></div><article id="study-panel" class="study-panel" role="tabpanel" aria-labelledby="tab-finance" tabindex="0"><div class="eyebrow" id="study-label">Understanding uncertainty</div><h3 id="study-title">Financial Mathematics</h3><p class="muted" id="study-description">Studying Portfolio and Risk Management and Stochastic Calculus, with an interest in the mathematics behind financial decisions under uncertainty.</p><div class="equation" id="study-equation">dS = μS dt + σS dW</div><p class="muted" id="study-note">A learning connection: stochastic models describe how quantities can evolve with both a trend and randomness.</p></article></div></section>
-<section class="wrap"><div class="eyebrow">04 / My toolkit</div><h2>Building from the fundamentals.</h2><div class="skill-row"><article><h3>Data & reporting</h3><p>Microsoft Excel, Microsoft Office, data handling, and structured reporting.</p></article><article><h3>Programming foundations</h3><p>Basic programming, web concepts, and database concepts, developed through learning and project work.</p></article><article><h3>Quantitative thinking</h3><p>Logical reasoning, mathematical problem-solving, and growing knowledge of statistical and computational methods.</p></article></div></section>
-<section id="contact" class="wrap"><div class="contact"><div><div class="eyebrow">05 / Let's connect</div><h2>Have a project or<br>learning opportunity?</h2><p class="muted">I'd be happy to discuss internships, student projects, or ideas at the intersection of mathematics and technology.</p><p class="muted">Find me on LinkedIn or explore my work on GitHub.</p></div><div class="contact-links"><a class="btn" href="https://www.linkedin.com/in/sania-sania-5b3774404/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://github.com/Sania1125" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></section></main><footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Sania Irshad</span><span>Mathematics, with a world of possibilities.</span><a href="#main">Back to top</a></div></footer>
+<section id="about" class="wrap"><div class="about-grid"><div><div class="eyebrow">About</div><h2>Mathematical foundations.<br>Practical curiosity.</h2><p>I'm Sania Irshad, pursuing a Bachelor of Science in Mathematics at Bahauddin Zakariya University, Multan. I enjoy connecting quantitative reasoning with practical problems in finance, data, and technology.</p><p>I'm building my knowledge through coursework and hands-on projects, with a particular interest in financial risk, inventory analysis, and applications of generative AI.</p><div class="chips"><span class="chip">Analytical reasoning</span><span class="chip">Attention to detail</span><span class="chip">Continuous learning</span></div></div><div><article class="education"><div class="eyebrow">September 2023 — Present</div><h3>BS Mathematics</h3><p>Bahauddin Zakariya University<br>Multan, Pakistan</p><p>Developing a foundation in mathematical modelling, statistical reasoning, and systematic problem-solving.</p></article><article class="education" style="margin-top:32px"><div class="eyebrow">Beyond the classroom</div><h3>CASPAM Welfare Society</h3><p>Active member, as listed in my internship-era CV, from February 2024.</p></article></div></div></section>
+<section id="learning" class="wrap"><div class="section-head"><div><div class="eyebrow">Coursework</div><h2>What I’m studying</h2></div></div><div class="study"><div class="study-tabs" role="tablist" aria-label="Current coursework" aria-orientation="vertical"><button id="tab-finance" role="tab" aria-controls="study-panel" aria-selected="true" data-topic="finance">01 &nbsp; Financial Mathematics</button><button id="tab-ml" role="tab" aria-controls="study-panel" aria-selected="false" tabindex="-1" data-topic="ml">02 &nbsp; Machine Learning</button><button id="tab-optimization" role="tab" aria-controls="study-panel" aria-selected="false" tabindex="-1" data-topic="optimization">03 &nbsp; Optimization Theory</button><button id="tab-ai" role="tab" aria-controls="study-panel" aria-selected="false" tabindex="-1" data-topic="ai">04 &nbsp; Generative AI</button></div><article id="study-panel" class="study-panel" role="tabpanel" aria-labelledby="tab-finance" tabindex="0"><div class="eyebrow" id="study-label">Understanding uncertainty</div><h3 id="study-title">Financial Mathematics</h3><p class="muted" id="study-description">Studying Portfolio and Risk Management and Stochastic Calculus, with an interest in the mathematics behind financial decisions under uncertainty.</p><div class="equation" id="study-equation">dS = μS dt + σS dW</div><p class="muted" id="study-note">A learning connection: stochastic models describe how quantities can evolve with both a trend and randomness.</p></article></div></section>
+<section class="wrap"><div class="eyebrow">Skills</div><h2>My toolkit</h2><div class="skill-row"><article><h3>Data & reporting</h3><p>Microsoft Excel, Microsoft Office, data handling, and structured reporting.</p></article><article><h3>Programming foundations</h3><p>Basic programming, web concepts, and database concepts, developed through learning and project work.</p></article><article><h3>Quantitative thinking</h3><p>Logical reasoning, mathematical problem-solving, and growing knowledge of statistical and computational methods.</p></article></div></section>
+<section id="contact" class="wrap"><div class="contact"><div><div class="eyebrow">Contact</div><h2>Have a project or<br>learning opportunity?</h2><p class="muted">I'd be happy to discuss internships, student projects, or ideas at the intersection of mathematics and technology.</p><p class="muted">Find me on LinkedIn or explore my work on GitHub.</p></div><div class="contact-links"><a class="btn" href="https://www.linkedin.com/in/sania-sania-5b3774404/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="btn" href="https://github.com/Sania1125" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></section></main><footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Sania Irshad</span><span>Mathematics, with a world of possibilities.</span><a href="#main">Back to top</a></div></footer>
 <script>
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-category]').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter)}));
@@ -52,5 +140,42 @@ const topics={finance:['Understanding uncertainty','Financial Mathematics','Stud
 const tabs=[...document.querySelectorAll('[data-topic]')];function selectTab(b){tabs.forEach(x=>{x.setAttribute('aria-selected',String(x===b));x.tabIndex=x===b?0:-1});['label','title','description','equation','note'].forEach((id,i)=>document.getElementById('study-'+id).textContent=topics[b.dataset.topic][i]);document.getElementById('study-panel').setAttribute('aria-labelledby',b.id)}tabs.forEach((b,i)=>{b.addEventListener('click',()=>selectTab(b));b.addEventListener('keydown',e=>{let n;if(e.key==='ArrowDown')n=(i+1)%tabs.length;if(e.key==='ArrowUp')n=(i+tabs.length-1)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();selectTab(tabs[n]);tabs[n].focus()}})});
 document.getElementById('year').textContent=new Date().getFullYear();
 if(!reduced.matches&&matchMedia('(pointer:fine)').matches)document.querySelectorAll('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(1000px) rotateX(${-(e.clientY-r.top-r.height/2)/80}deg) rotateY(${(e.clientX-r.left-r.width/2)/80}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
-const canvas=document.getElementById('tesseract'),ctx=canvas.getContext('2d'),slider=document.getElementById('dimension'),motion=document.getElementById('motion');let angle=0,rx=.35,ry=.55,paused=reduced.matches,drag=null,last=0,frame;const vertices=Array.from({length:16},(_,i)=>[0,1,2,3].map(j=>(i>>j&1)?1:-1));const edges=[];for(let i=0;i<16;i++)for(let j=i+1;j<16;j++){let d=i^j;if((d&(d-1))===0)edges.push([i,j])}function rotate(v,a,b,t){const c=Math.cos(t),s=Math.sin(t),x=v[a],y=v[b];v[a]=x*c-y*s;v[b]=x*s+y*c}function size(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);draw()}function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const p=vertices.map(v=>{let q=[...v];rotate(q,0,3,Number(slider.value)+angle*.32);rotate(q,1,2,angle*.2);const f=3/(3-q[3]);q=q.slice(0,3).map(x=>x*f);rotate(q,0,2,ry+angle*.3);rotate(q,1,2,rx);const s=Math.min(w,h)*.29/(4-q[2]);return[w/2+q[0]*s*2.4,h/2+q[1]*s*2.4,q[2]]});ctx.lineWidth=1.4;edges.forEach(([a,b])=>{const depth=(p[a][2]+p[b][2])/2;ctx.strokeStyle=depth>0?'#82f4d3':'#4e7197';ctx.globalAlpha=Math.max(.2,Math.min(.85,.5+depth*.12));ctx.beginPath();ctx.moveTo(...p[a].slice(0,2));ctx.lineTo(...p[b].slice(0,2));ctx.stroke()});ctx.globalAlpha=1;p.forEach(v=>{ctx.fillStyle='#b0ffed';ctx.beginPath();ctx.arc(v[0],v[1],2.8,0,Math.PI*2);ctx.fill()})}function sync(){motion.textContent=paused?'Play':'Pause';motion.setAttribute('aria-pressed',String(paused))}function tick(t){if(!paused&&!document.hidden)angle+=Math.min((t-last)/1000,.04);last=t;draw();frame=requestAnimationFrame(tick)}motion.addEventListener('click',()=>{paused=!paused;sync()});slider.addEventListener('input',draw);canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){ry+=(e.clientX-drag[0])*.006;rx+=(e.clientY-drag[1])*.006;drag=[e.clientX,e.clientY];draw()}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>drag=null));reduced.addEventListener('change',e=>{if(e.matches){paused=true;sync()}});new ResizeObserver(size).observe(canvas);sync();size();frame=requestAnimationFrame(tick);
+const canvas=document.getElementById('tesseract'),ctx=canvas.getContext('2d'),slider=document.getElementById('dimension'),motion=document.getElementById('motion');let angle=0,rx=.35,ry=.55,paused=reduced.matches,drag=null,last=0,frame;const vertices=Array.from({length:16},(_,i)=>[0,1,2,3].map(j=>(i>>j&1)?1:-1));const edges=[];for(let i=0;i<16;i++)for(let j=i+1;j<16;j++){let d=i^j;if((d&(d-1))===0)edges.push([i,j])}function rotate(v,a,b,t){const c=Math.cos(t),s=Math.sin(t),x=v[a],y=v[b];v[a]=x*c-y*s;v[b]=x*s+y*c}function size(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);draw()}function draw(){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  ctx.clearRect(0,0,w,h);
+  const points=vertices.map(vertex=>{
+    const v=[...vertex];
+    rotate(v,0,3,Number(slider.value)+angle*.26);
+    rotate(v,1,2,angle*.11);
+    const perspective4=3.5/(3.5-v[3]);
+    const q=v.slice(0,3).map(value=>value*perspective4);
+    rotate(q,0,2,ry+angle*.17);
+    rotate(q,1,2,rx);
+    const perspective3=Math.min(w,h)*.87/(5.5-q[2]);
+    return [w/2+q[0]*perspective3,h/2+q[1]*perspective3,q[2]];
+  });
+  const depth=([a,b])=>(points[a][2]+points[b][2])/2;
+  const sortedEdges=[...edges].sort((a,b)=>depth(a)-depth(b));
+  for(const edge of sortedEdges){
+    const [a,b]=edge, z=depth(edge), fourth=(a^b)===8;
+    ctx.lineWidth=z>0?1.8:1.1;
+    ctx.strokeStyle=fourth?'#e8ffb0':'#a2e873';
+    ctx.globalAlpha=Math.max(.27,Math.min(.98,.69+z*.16));
+    ctx.shadowColor='#bdfa6f';
+    ctx.shadowBlur=z>0?9:0;
+    ctx.beginPath();
+    ctx.moveTo(points[a][0],points[a][1]);
+    ctx.lineTo(points[b][0],points[b][1]);
+    ctx.stroke();
+  }
+  ctx.shadowBlur=0;
+  for(const [x,y,z] of points){
+    ctx.globalAlpha=Math.max(.35,Math.min(1,.73+z*.15));
+    ctx.fillStyle='#eaffcb';
+    ctx.beginPath();
+    ctx.arc(x,y,z>0?3:2,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}function sync(){motion.textContent=paused?'Play':'Pause';motion.setAttribute('aria-pressed',String(paused))}function tick(t){if(!paused&&!document.hidden)angle+=Math.min((t-last)/1000,.04);last=t;if(!paused&&!document.hidden)draw();frame=requestAnimationFrame(tick)}motion.addEventListener('click',()=>{paused=!paused;sync()});slider.addEventListener('input',draw);canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){ry+=(e.clientX-drag[0])*.006;rx+=(e.clientY-drag[1])*.006;drag=[e.clientX,e.clientY];draw()}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>drag=null));reduced.addEventListener('change',e=>{if(e.matches){paused=true;sync()}});new ResizeObserver(size).observe(canvas);sync();size();frame=requestAnimationFrame(tick);
 </script></body></html>
