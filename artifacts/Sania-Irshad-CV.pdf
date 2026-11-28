@@ -1,0 +1,83 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 3126 >>
+stream
+0.05 0.10 0.19 rg 0 715 595 127 re f
+1 1 1 rg BT /F2 36 Tf 47 783 Td (Sania Irshad) Tj ET
+0.85 0.91 1 rg BT /F1 12 Tf 47 755 Td (BS Mathematics | Mathematical modelling, data and software) Tj ET
+0.85 0.91 1 rg BT /F1 11 Tf 47 734 Td (Multan, Pakistan) Tj ET
+0.14 0.29 0.51 rg BT /F2 14 Tf 47 686 Td (Education) Tj ET
+0.79 0.84 0.91 RG 47 678 m 548 678 l S
+0.10 0.15 0.22 rg BT /F2 11 Tf 47 659 Td (BS Mathematics, Bahauddin Zakariya University, Multan) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 642 Td (September 2023 - present | Semester 7) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 624 Td (Coursework: Stochastic Calculus, Portfolio and Risk Management, Optimization) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 608 Td (Theory, Machine Learning, and Foundations and Applications of Generative AI.) Tj ET
+0.14 0.29 0.51 rg BT /F2 14 Tf 47 574 Td (Selected projects) Tj ET
+0.79 0.84 0.91 RG 47 566 m 548 566 l S
+0.10 0.15 0.22 rg BT /F2 11 Tf 47 546 Td (Stock Price Scenario Simulator) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 529 Td (Built a Monte Carlo simulator using geometric Brownian motion and historical PSX) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 513 Td (prices, with percentile bands, model diagnostics, and Value at Risk.) Tj ET
+0.10 0.15 0.22 rg BT /F2 11 Tf 47 484 Td (FMCG Stockout Risk Intelligence) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 467 Td (Developed a seven-day stockout classification prototype on synthetic inventory) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 451 Td (data. Used chronological evaluation and interpreted precision and recall.) Tj ET
+0.10 0.15 0.22 rg BT /F2 11 Tf 47 422 Td (Campus Planner) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 405 Td (Built a Python and Streamlit app that turns study availability, deadlines,) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 389 Td (and exam priorities into a seven-day schedule.) Tj ET
+0.10 0.15 0.22 rg BT /F2 11 Tf 47 360 Td (Math Exam Coach and Math Revision Coach) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 343 Td (Built an n8n practice workflow and a Zapier revision chatbot for worked) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 327 Td (examples, practice questions, and feedback in simple English or Roman Urdu.) Tj ET
+0.14 0.29 0.51 rg BT /F2 14 Tf 47 293 Td (Technical skills) Tj ET
+0.79 0.84 0.91 RG 47 285 m 548 285 l S
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 265 Td (Python, Pandas, Scikit-learn, Flask, Streamlit, HTML, CSS, JavaScript, Git,) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 249 Td (GitHub Pages, n8n, Zapier, and Microsoft Excel.) Tj ET
+0.14 0.29 0.51 rg BT /F2 14 Tf 47 215 Td (Activities) Tj ET
+0.79 0.84 0.91 RG 47 207 m 548 207 l S
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 187 Td (CASPAM Welfare Society member since February 2024.) Tj ET
+0.14 0.29 0.51 rg BT /F2 14 Tf 47 153 Td (Portfolio and profiles) Tj ET
+0.79 0.84 0.91 RG 47 145 m 548 145 l S
+0.14 0.29 0.51 rg BT /F1 10 Tf 47 126 Td (Portfolio  |  https://sania1125.github.io/Sania-Irshad/) Tj ET
+0.14 0.29 0.51 rg BT /F1 10 Tf 47 108 Td (GitHub  |  https://github.com/Sania1125) Tj ET
+0.14 0.29 0.51 rg BT /F1 10 Tf 47 90 Td (LinkedIn  |  https://www.linkedin.com/in/sania-sania-5b3774404/) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 123 345 138] /Border [0 0 0] /A << /S /URI /URI (https://sania1125.github.io/Sania-Irshad/) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 105 345 120] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Sania1125) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [47 87 345 102] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/sania-sania-5b3774404/) >> >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000279 00000 n 
+0000000349 00000 n 
+0000000424 00000 n 
+0000003601 00000 n 
+0000003755 00000 n 
+0000003896 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+4058
+%%EOF
