@@ -86,6 +86,7 @@ footer{padding:25px 0;color:var(--muted);font-size:.86rem}
 @media(max-width:690px){.hero,.showcased-stock,.about-grid,.study,.contact{grid-template-columns:1fr}.hero{padding-block:43px 37px}.hero h1{margin-block:14px 17px}.lead{margin-bottom:19px}section{padding-block:43px}#tesseract{height:clamp(235px,59vw,320px)}}
 @media(max-width:470px){.wrap{width:calc(100% - 32px)}nav{min-height:0;padding-block:12px;align-items:flex-start;flex-direction:column;gap:6px}.navlinks{justify-content:flex-start;gap:6px 16px;flex-wrap:wrap}.projects,.artifact-grid,.skill-row{grid-template-columns:1fr}.viz-controls{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.rotation-terms{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 18px;color:var(--accent);font:16px/1.65 Georgia,serif;font-variant-numeric:tabular-nums}.rotation-terms>span{white-space:nowrap}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#main">Sania Irshad<span>.</span></a><div class="navlinks"><a href="#projects">Projects</a><a href="#artifacts">Artifacts</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav></header>
 <main id="main"><div class="hero-shell"><div class="hero wrap">
@@ -94,11 +95,15 @@ footer{padding:25px 0;color:var(--muted);font-size:.86rem}
     <div class="viz-meta"><strong class="eyebrow">Tesseract projection</strong><span>16 vertices · 32 edges</span></div>
     <canvas id="tesseract" role="img" aria-describedby="tesseract-equation" aria-label="Interactive perspective projection of a four-dimensional hypercube. Drag to rotate it or use the 4D angle slider."></canvas>
     <div class="shape-equation" id="tesseract-equation">
-  <span class="shape-equation-label">Equation of the tesseract</span>
-  <math display="block" aria-label="Maximum of the absolute values of x, y, z, and w is less than or equal to one.">
-    <mi>max</mi><mo>(</mo><mo>|</mo><mi>x</mi><mo>|</mo><mo>,</mo><mo>|</mo><mi>y</mi><mo>|</mo><mo>,</mo><mo>|</mo><mi>z</mi><mo>|</mo><mo>,</mo><mo>|</mo><mi>w</mi><mo>|</mo><mo>)</mo><mo>≤</mo><mn>1</mn>
+  <span class="shape-equation-label">Equation of the rotated tesseract</span>
+  <math display="block" aria-label="Maximum of the absolute values of u, y, z, and v is at most one.">
+    <mi>max</mi><mo>(</mo><mo>|</mo><mi>u</mi><mo>|</mo><mo>,</mo><mo>|</mo><mi>y</mi><mo>|</mo><mo>,</mo><mo>|</mo><mi>z</mi><mo>|</mo><mo>,</mo><mo>|</mo><mi>v</mi><mo>|</mo><mo>)</mo><mo>≤</mo><mn>1</mn>
   </math>
-  <p>The equation defines the 4D solid. The wireframe shows its edges.</p>
+  <div class="rotation-terms">
+    <span><i>u</i> ≈ <span id="u-cos">0.765</span><i>x</i> <span id="u-sin">+ 0.644</span><i>w</i></span>
+    <span><i>v</i> ≈ <span id="v-sin">−0.644</span><i>x</i> <span id="v-cos">+ 0.765</span><i>w</i></span>
+  </div>
+  <p>The slider changes the rotation. Dragging changes the viewpoint.</p>
 </div>
     <div class="viz-controls"><label for="dimension">4D angle (rad)</label><input id="dimension" type="range" min="0" max="6.28" step="0.01" value="0.7"><span id="angle-value" aria-hidden="true">0.70</span><button id="motion" aria-pressed="false">Pause</button></div>
     
@@ -207,5 +212,22 @@ const canvas=document.getElementById('tesseract'),ctx=canvas.getContext('2d'),sl
     ctx.fill();
   }
   ctx.globalAlpha=1;
-}function sync(){motion.textContent=paused?'Play':'Pause';motion.setAttribute('aria-pressed',String(paused))}function tick(t){if(!paused&&!document.hidden)angle+=Math.min((t-last)/1000,.04);last=t;if(!paused&&!document.hidden)draw();frame=requestAnimationFrame(tick)}motion.addEventListener('click',()=>{paused=!paused;sync()});slider.addEventListener('input',()=>{document.getElementById('angle-value').textContent=Number(slider.value).toFixed(2);draw()});canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){ry+=(e.clientX-drag[0])*.006;rx+=(e.clientY-drag[1])*.006;drag=[e.clientX,e.clientY];draw()}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>drag=null));reduced.addEventListener('change',e=>{if(e.matches){paused=true;sync()}});new ResizeObserver(size).observe(canvas);sync();size();frame=requestAnimationFrame(tick);
+}function sync(){motion.textContent=paused?'Play':'Pause';motion.setAttribute('aria-pressed',String(paused))}function tick(t){if(!paused&&!document.hidden)angle+=Math.min((t-last)/1000,.04);last=t;if(!paused&&!document.hidden)draw();frame=requestAnimationFrame(tick)}motion.addEventListener('click',()=>{paused=!paused;sync()});function updateRotationEquation() {
+  const theta = Number(slider.value);
+  const cos = Math.cos(theta);
+  const sin = Math.sin(theta);
+  const first = value => value.toFixed(3).replace('-', '−').replace(/^−0\.000$/, '0.000');
+  const term = value => (value < -0.0005 ? '− ' : '+ ') + Math.abs(value).toFixed(3);
+  document.getElementById('angle-value').textContent = theta.toFixed(2);
+  document.getElementById('u-cos').textContent = first(cos);
+  document.getElementById('u-sin').textContent = term(sin);
+  document.getElementById('v-sin').textContent = first(-sin);
+  document.getElementById('v-cos').textContent = term(cos);
+}
+slider.addEventListener('input', () => {
+  updateRotationEquation();
+  draw();
+});
+updateRotationEquation();
+canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag){ry+=(e.clientX-drag[0])*.006;rx+=(e.clientY-drag[1])*.006;drag=[e.clientX,e.clientY];draw()}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>drag=null));reduced.addEventListener('change',e=>{if(e.matches){paused=true;sync()}});new ResizeObserver(size).observe(canvas);sync();size();frame=requestAnimationFrame(tick);
 </script></body></html>
