@@ -144,6 +144,7 @@ h2{font:400 clamp(38px,5.4vw,70px)/.98 var(--serif);letter-spacing:-.056em}
 @media(max-width:530px){.hero h1 span{display:block}.hero h1 span::before{content:none}.wrap{width:calc(100% - 32px)}.projects{grid-template-columns:1fr}#artifacts .card{grid-template-columns:1fr;gap:3px}#artifacts .card > :is(a,.card-links){grid-column:auto;grid-row:auto;justify-self:start;margin-top:6px}.sample-output{padding-inline:11px}}
 
 .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.skills-grid article{display:flex;flex-direction:column;align-items:flex-start}.skills-grid article a{margin-top:auto}.skills-grid h3{font-size:1.23rem}@media(max-width:830px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:530px){.skills-grid{grid-template-columns:1fr}}
+#stockout-project h3{max-width:20ch}#stockout-project figure p{margin:10px 0 0;font-size:.84rem}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">SI</span>Sania Irshad</a><div class="navlinks"><a href="#projects">Projects</a><a href="#artifacts">Artifacts</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav></header>
 <main id="main"><div class="hero-shell"><div class="hero wrap">
@@ -168,7 +169,7 @@ h2{font:400 clamp(38px,5.4vw,70px)/.98 var(--serif);letter-spacing:-.056em}
 </div></div>
 
 <section id="projects" class="wrap" aria-labelledby="projects-title">
-  <div class="section-head"><div><h2 id="projects-title">Selected projects</h2><p class="muted">Try five demos in finance, study planning, and campus software.</p></div></div>
+  <div class="section-head"><div><h2 id="projects-title">Selected projects</h2><p class="muted">Try five demos and explore the results of my supply chain risk model.</p></div></div>
   <div class="projects">
     <article class="card showcased-stock">
       <div>
@@ -184,6 +185,23 @@ h2{font:400 clamp(38px,5.4vw,70px)/.98 var(--serif);letter-spacing:-.056em}
           <div><dt>Median final price</dt><dd>PKR 326.95</dd></div>
           <div><dt>95th percentile</dt><dd>PKR 446.54</dd></div>
         </dl>
+      </figure>
+    </article>
+    <article class="card showcased-stock" id="stockout-project">
+      <div>
+        <span class="eyebrow">Machine learning · FMCG</span>
+        <h3>Supply Chain &amp; Stockout Risk Intelligence Platform</h3>
+        <p>A Python and Flask prototype that estimates seven-day stockout risk for each product and store, using inventory and sales features.</p>
+        <a class="demo-link" href="https://github.com/Sania1125/fmcg-stockout-prediction-using-machine-learning-#model-comparison-results" target="_blank" rel="noopener noreferrer">View model results and code</a>
+      </div>
+      <figure class="sample-output">
+        <figcaption>Logistic regression holdout results <span>Synthetic retail data · Derived stockout labels</span></figcaption>
+        <dl>
+          <div><dt>Recall</dt><dd>51.41%</dd></div>
+          <div><dt>Precision</dt><dd>3.73%</dd></div>
+          <div><dt>ROC-AUC</dt><dd>0.511</dd></div>
+        </dl>
+        <p class="muted">The prototype detected some at-risk cases, with a high false-alert rate. It still needs validation on real warehouse data.</p>
       </figure>
     </article>
     <article class="card demo-card">

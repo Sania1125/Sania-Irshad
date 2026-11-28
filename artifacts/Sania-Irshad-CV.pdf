@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 6 0 obj
-<< /Length 3126 >>
+<< /Length 3138 >>
 stream
 0.05 0.10 0.19 rg 0 715 595 127 re f
 1 1 1 rg BT /F2 36 Tf 47 783 Td (Sania Irshad) Tj ET
@@ -32,9 +32,9 @@ stream
 0.10 0.15 0.22 rg BT /F2 11 Tf 47 546 Td (Stock Price Scenario Simulator) Tj ET
 0.10 0.15 0.22 rg BT /F1 11 Tf 47 529 Td (Built a Monte Carlo simulator using geometric Brownian motion and historical PSX) Tj ET
 0.10 0.15 0.22 rg BT /F1 11 Tf 47 513 Td (prices, with percentile bands, model diagnostics, and Value at Risk.) Tj ET
-0.10 0.15 0.22 rg BT /F2 11 Tf 47 484 Td (FMCG Stockout Risk Intelligence) Tj ET
-0.10 0.15 0.22 rg BT /F1 11 Tf 47 467 Td (Developed a seven-day stockout classification prototype on synthetic inventory) Tj ET
-0.10 0.15 0.22 rg BT /F1 11 Tf 47 451 Td (data. Used chronological evaluation and interpreted precision and recall.) Tj ET
+0.10 0.15 0.22 rg BT /F2 11 Tf 47 484 Td (Supply Chain & Stockout Risk Intelligence Platform) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 467 Td (Built a Python and Flask prototype to estimate seven-day stockout risk from) Tj ET
+0.10 0.15 0.22 rg BT /F1 11 Tf 47 451 Td (synthetic inventory data. Compared models on a chronological holdout.) Tj ET
 0.10 0.15 0.22 rg BT /F2 11 Tf 47 422 Td (Campus Planner) Tj ET
 0.10 0.15 0.22 rg BT /F1 11 Tf 47 405 Td (Built a Python and Streamlit app that turns study availability, deadlines,) Tj ET
 0.10 0.15 0.22 rg BT /F1 11 Tf 47 389 Td (and exam priorities into a seven-day schedule.) Tj ET
@@ -73,11 +73,11 @@ xref
 0000000279 00000 n 
 0000000349 00000 n 
 0000000424 00000 n 
-0000003601 00000 n 
-0000003755 00000 n 
-0000003896 00000 n 
+0000003613 00000 n 
+0000003767 00000 n 
+0000003908 00000 n 
 trailer
 << /Size 10 /Root 1 0 R >>
 startxref
-4058
+4070
 %%EOF
