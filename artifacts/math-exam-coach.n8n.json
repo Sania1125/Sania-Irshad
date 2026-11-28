@@ -1,0 +1,128 @@
+{
+  "name": "Math Exam Coach",
+  "nodes": [
+    {
+      "id": "c6510900-1f5d-424a-a851-000000000000",
+      "name": "Study choices",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "parameters": {
+        "formTitle": "Math Exam Coach",
+        "formDescription": "Choose a BS Mathematics topic and how you want to practise.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Topic",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Newton’s method"
+                  },
+                  {
+                    "option": "Random variables"
+                  },
+                  {
+                    "option": "Linear programming"
+                  },
+                  {
+                    "option": "Brownian motion"
+                  },
+                  {
+                    "option": "Portfolio return"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Mode",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Worked example"
+                  },
+                  {
+                    "option": "Hint"
+                  },
+                  {
+                    "option": "Practice question"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {
+          "path": "math-exam-coach"
+        }
+      },
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "c6510900-1f5d-424a-a851-000000000240",
+      "name": "Select study material",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const lessons = {\n  \"Newton’s method\": [\n    \"Solve x² − 2 = 0 from x₀ = 1. Use xₙ₊₁ = xₙ − (xₙ² − 2)/(2xₙ). Then x₁ = 1.5 and x₂ = 17/12 ≈ 1.4167.\",\n    \"Write f(x) = x² − 2 and differentiate it. Then substitute x₀ into x₁ = x₀ − f(x₀)/f′(x₀).\",\n    \"Use one Newton iteration to approximate √3 from x₀ = 2.\",\n    \"x₁ = 2 − (4 − 3)/4 = 1.75.\"\n  ],\n  \"Random variables\": [\n    \"Let X count heads in two independent fair coin tosses. Outcomes TT, HT, TH, HH each have probability 1/4. Thus P(X=0)=1/4, P(X=1)=1/2, P(X=2)=1/4 and E[X]=1.\",\n    \"List the four equally likely outcomes. Group them by their number of heads before calculating probabilities.\",\n    \"Three independent fair coins are tossed. What is the probability of exactly two heads?\",\n    \"There are three qualifying outcomes out of eight, so the probability is 3/8.\"\n  ],\n  \"Linear programming\": [\n    \"Maximize 3x + 2y under x + y ≤ 4, x ≤ 2, x,y ≥ 0. The corners (0,0), (2,0), (2,2), (0,4) give 0, 6, 10 and 8 respectively. The maximum is 10 at (2,2).\",\n    \"Draw x + y = 4 and x = 2. Their intersection is a candidate corner. Check each candidate against every inequality.\",\n    \"Maximize x + 3y under x + y ≤ 5, y ≤ 2, x,y ≥ 0.\",\n    \"The maximum is 9 at (3,2).\"\n  ],\n  \"Brownian motion\": [\n    \"For standard Brownian motion W, W₅ − W₂ is normal with mean 0 and variance 5 − 2 = 3. Its standard deviation is √3.\",\n    \"For the increment Wₜ − Wₛ, use the elapsed time t − s as the variance.\",\n    \"Find the mean, variance and standard deviation of W₉ − W₅.\",\n    \"Mean 0, variance 4, standard deviation 2.\"\n  ],\n  \"Portfolio return\": [\n    \"Invest 60% in an asset with expected return 10% and 40% in one with expected return 5%. The portfolio expected return is 0.60 × 10% + 0.40 × 5% = 8%.\",\n    \"Convert each portfolio weight to a decimal, multiply by that asset’s expected return, and add the two contributions.\",\n    \"Find the expected return when weights are 25% and 75% and asset returns are 12% and 4%.\",\n    \"0.25 × 12% + 0.75 × 4% = 6%.\"\n  ]\n};\nconst modes = [\"Worked example\",\"Hint\",\"Practice question\"];\nconst { Topic, Mode } = $input.first().json;\nconst selected = Object.hasOwn(lessons, Topic) ? lessons[Topic] : null;\nconst index = modes.indexOf(Mode);\nif (!selected || index < 0) {\n  return [{ json: { title: 'Choose a topic and study mode', html: '<p>Reopen the form and select one option from each list.</p>' } }];\n}\nconst answer = index === 2 ? '<details><summary>Reveal answer</summary><p>' + selected[3] + '</p></details>' : '';\nreturn [{ json: { title: Topic + ' | ' + Mode, html: '<main><h1>' + Topic + '</h1><h2>' + Mode + '</h2><p>' + selected[index] + '</p>' + answer + '</main>' } }];"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "id": "c6510900-1f5d-424a-a851-000000000480",
+      "name": "Display result",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "parameters": {
+        "pageType": "formEnding",
+        "respondWith": "showText",
+        "responseText": "={{ $json.html }}",
+        "options": {}
+      },
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Study choices": {
+      "main": [
+        [
+          {
+            "node": "Select study material",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select study material": {
+      "main": [
+        [
+          {
+            "node": "Display result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}
