@@ -145,10 +145,43 @@ h2{font:400 clamp(38px,5.4vw,70px)/.98 var(--serif);letter-spacing:-.056em}
 
 .skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.skills-grid article{display:flex;flex-direction:column;align-items:flex-start}.skills-grid article a{margin-top:auto}.skills-grid h3{font-size:1.23rem}@media(max-width:830px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:530px){.skills-grid{grid-template-columns:1fr}}
 #stockout-project h3{max-width:20ch}#stockout-project figure p{margin:10px 0 0;font-size:.84rem}
+
+:root{--bg:#080b12;--navy:#0c1426;--panel:#101727;--line:#25334b;--muted:#b7c4d9;--accent:#accaff;--bright:#dde9ff}
+header{background:#090e19f5}
+nav{min-height:66px}
+.brand-mark{background:#172d54;border-color:#385787;color:#e2ecff}
+.hero-shell{background:radial-gradient(ellipse at 78% 35%,#172c53,transparent 62%),#090e1a;border-color:#26354d}
+.hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5.7vw,83px);padding-block:clamp(50px,6vw,84px)}
+.hero-copy{min-width:0}
+.hero-copy .eyebrow{font-size:.77rem;line-height:1.4}
+.hero h1{font:740 clamp(42px,5.45vw,78px)/1.01 system-ui,sans-serif;letter-spacing:-.075em;margin:15px 0 13px}
+.hero .specialty{max-width:24ch;font-size:clamp(1.2rem,2.1vw,1.68rem);font-weight:620;line-height:1.2;letter-spacing:-.035em;color:#bdd4ff;margin-bottom:15px}
+.hero .lead{max-width:45ch;font-size:1rem;line-height:1.65;margin-bottom:23px}
+.hero .actions{gap:9px}
+.hero .actions .btn{min-height:43px;padding:7px 12px;font-size:.86rem}
+.hero .actions .primary{background:#bcd5ff;border-color:#bcd5ff}
+.hero .actions .primary:hover{background:#e2edff;border-color:#e2edff}
+.hero .actions .btn:not(.primary){background:#111b2e;border-color:#3c5071}
+.hero .actions .btn:not(.primary):hover{background:#203453}
+.visual{border:1px solid #405781;border-radius:15px;box-shadow:0 6px 0 -1px #101e38,0 7px 0 #263957,0 24px 52px #0007}
+.viz-meta{padding:12px 16px;background:#101b31}
+#tesseract{height:clamp(240px,24vw,320px);background:radial-gradient(ellipse at 50% 52%,#254c8b83,transparent 72%),linear-gradient(#83a7df16 1px,transparent 1px),linear-gradient(90deg,#83a7df16 1px,transparent 1px),#0a1427;background-size:auto,29px 29px,29px 29px}
+.shape-equation{background:#111e35}
+.shape-equation-label{font-weight:650}
+h2{font:720 clamp(33px,4.4vw,57px)/1.06 system-ui,sans-serif;letter-spacing:-.066em}
+#projects .section-head{margin-bottom:22px}
+.showcased-stock{min-height:0;background:radial-gradient(ellipse at top right,#25446b,transparent 72%),#111d33;border-color:#395277}
+.showcased-stock h3{font:720 clamp(26px,3.1vw,43px)/1.08 system-ui,sans-serif;letter-spacing:-.055em;max-width:24ch}
+.demo-card h3{font:700 clamp(22px,2.5vw,30px)/1.12 system-ui,sans-serif;letter-spacing:-.04em}
+#stockout-project{background:linear-gradient(122deg,#172238,#10192d)}
+#stockout-project .sample-output{margin:0}
+@media(max-width:810px){.hero{grid-template-columns:1fr;gap:27px;padding-block:42px 37px}.hero .lead{margin-bottom:18px}.hero h1{font-size:clamp(42px,8.2vw,66px)}#tesseract{height:clamp(215px,52vw,300px)}}
+@media(max-width:400px){.hero .actions .btn{padding-inline:9px;font-size:.81rem}.hero h1{font-size:40px}}
+
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">SI</span>Sania Irshad</a><div class="navlinks"><a href="#projects">Projects</a><a href="#artifacts">Artifacts</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav></header>
 <main id="main"><div class="hero-shell"><div class="hero wrap">
-  <div class="hero-copy"><div class="eyebrow">BS Mathematics · BZU Multan</div><h1>Sania <span>Irshad</span></h1><p class="lead">I build simulations, data models, and study tools that put mathematics to work.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="#artifacts">View artifacts</a><a class="btn" href="artifacts/Sania-Irshad-CV.pdf" download="Sania-Irshad-CV.pdf">Download CV (PDF)</a></div></div>
+  <div class="hero-copy"><div class="eyebrow">BS Mathematics · BZU Multan</div><h1>Sania Irshad</h1><p class="specialty">Mathematical modelling &amp; machine learning</p><p class="lead">My projects apply mathematics to stock-price scenarios, inventory risk, and study planning.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="#artifacts">View artifacts</a><a class="btn" href="artifacts/Sania-Irshad-CV.pdf" download="Sania-Irshad-CV.pdf">Download CV (PDF)</a></div></div>
   <div class="visual">
     <div class="viz-meta"><strong class="eyebrow">Interactive tesseract</strong><span>16 vertices · 32 edges</span></div>
     <canvas id="tesseract" role="img" aria-describedby="tesseract-equation" aria-label="Interactive perspective projection of a four-dimensional hypercube. Drag to rotate it or use the 4D angle slider."></canvas>
