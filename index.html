@@ -87,12 +87,68 @@ footer{padding:25px 0;color:var(--muted);font-size:.86rem}
 @media(max-width:470px){.wrap{width:calc(100% - 32px)}nav{min-height:0;padding-block:12px;align-items:flex-start;flex-direction:column;gap:6px}.navlinks{justify-content:flex-start;gap:6px 16px;flex-wrap:wrap}.projects,.artifact-grid,.skill-row{grid-template-columns:1fr}.viz-controls{padding-inline:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .rotation-terms{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 18px;color:var(--accent);font:16px/1.65 Georgia,serif;font-variant-numeric:tabular-nums}.rotation-terms>span{white-space:nowrap}
+
+:root{--bg:#070a12;--navy:#0a1428;--panel:#0e1728;--line:#26364e;--accent:#9ec2ff;--bright:#d8e7ff;--muted:#b2bfd5;--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+.wrap{width:min(100% - 64px,1240px)}
+header{background:#080c17f5}
+nav{min-height:74px}
+.brand{display:inline-flex;align-items:center;gap:10px;letter-spacing:-.02em}
+.brand-mark{display:grid;place-items:center;width:33px;height:33px;border:1px solid #3e587d;border-radius:9px;background:#132442;color:#d7e7ff;font:700 .75rem var(--mono)}
+.navlinks a:last-child{border:1px solid #314565;padding:5px 11px;border-radius:7px}
+.hero-shell{background:radial-gradient(ellipse at 79% 33%,#1b3159 0%,#0d172c 37%,#070a12 74%);overflow:hidden}
+.hero{grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,92px);padding-block:clamp(58px,7.5vw,105px)}
+.hero-copy .eyebrow{color:#a9c9ff;font-size:.77rem;letter-spacing:.1em}
+.hero h1{font:400 clamp(63px,9.1vw,135px)/.85 var(--serif);letter-spacing:-.083em;margin:22px 0 25px}
+.hero h1 span{display:block;color:#b3ceff;font-style:italic}
+.hero .lead{max-width:38ch}
+.hero .actions{gap:11px}
+.hero .btn{min-height:47px;padding-inline:15px}
+.visual{overflow:visible;border-radius:15px;background:#0b1323;box-shadow:0 6px 0 -1px #14233c,0 7px 0 #354a69,0 28px 60px #0008;position:relative}
+.viz-meta{background:#0d1729;border-radius:15px 15px 0 0}
+.viz-meta span,#angle-value{font-family:var(--mono)}
+#tesseract{height:clamp(260px,26vw,355px);background:radial-gradient(ellipse at center,#274b876f,transparent 70%),linear-gradient(#91b3ee15 1px,transparent 1px),linear-gradient(90deg,#91b3ee15 1px,transparent 1px),#091223;background-size:auto,27px 27px,27px 27px;background-position:center}
+.shape-equation{background:#0e192e}
+.viz-controls{background:#0b1323;border-radius:0 0 15px 15px}
+section{padding-block:clamp(49px,6vw,85px)}
+.section-head{margin-bottom:30px}
+h2{font:400 clamp(38px,5.4vw,70px)/.98 var(--serif);letter-spacing:-.056em}
+.section-head p{font-size:1rem;margin-top:10px}
+.projects{gap:16px}
+.showcased-stock{min-height:300px;padding:clamp(22px,4vw,49px);gap:clamp(16px,4vw,58px);background:radial-gradient(ellipse at top right,#234775,transparent 60%),linear-gradient(120deg,#162846,#0e1729 70%);border-color:#3b5273;box-shadow:0 8px 24px #0003}
+.showcased-stock h3{font:400 clamp(33px,4.2vw,58px)/1 var(--serif);letter-spacing:-.055em}
+.sample-output{padding:clamp(14px,2.5vw,25px);box-shadow:0 5px 0 #080e1a88}
+.range-plot{margin-top:18px;color:var(--muted);font:.68rem var(--mono)}
+.range-track{height:23px;position:relative;background:repeating-linear-gradient(90deg,#7896c033 0 1px,transparent 1px 16.6667%);border-bottom:1px solid #4c6382}
+.range-band{position:absolute;top:6px;left:14%;width:68.18%;height:12px;border-radius:10px;background:linear-gradient(90deg,#5b84c5,#a1c5ff,#5b84c5);box-shadow:0 0 12px #73a8fa45}
+.range-median{position:absolute;left:42.3167%;top:3px;width:2px;height:18px;background:white}
+.range-axis{display:flex;justify-content:space-between;margin-top:5px}
+.sample-output dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;border-top:1px solid #273b58;padding-top:8px}
+.sample-output dl div{display:block;border:0;padding:0;font-size:clamp(.72rem,1.35vw,.9rem)}
+.sample-output dd{white-space:nowrap}
+.demo-card{padding:clamp(19px,3vw,31px);position:relative;background:linear-gradient(135deg,#131f35,#0d1424 75%)}
+.demo-card:hover{border-color:#53739d}
+.demo-card h3{font:400 clamp(25px,3.1vw,37px)/1.05 var(--serif);letter-spacing:-.037em}
+.demo-card .eyebrow{margin-top:11px}
+.project-icon{display:grid;place-items:center;color:#c6dcff;width:42px;height:42px;border-radius:10px;border:1px solid #37547e;background:#172a48;font:bold 1.1rem var(--mono)}
+.demo-card .demo-link{min-height:40px}
+#artifacts .artifact-grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+#artifacts .card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:23px;align-items:center;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:19px 0}
+#artifacts .card :is(.eyebrow,h3,p){grid-column:1}
+#artifacts .card h3{font-size:1.18rem;margin:3px 0 3px}
+#artifacts .card p{font-size:.91rem;margin:0}
+#artifacts .card > :is(a,.card-links){grid-column:2;grid-row:1/span 3;justify-self:end}
+#artifacts .card .card-links{justify-content:end}
+#artifacts #class-report .btn{border:1px solid #465f85;background:#162746;color:#e2edff}
+#artifacts #class-report .btn:hover{background:#243d63}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding-block:48px 38px}.hero h1{font-size:clamp(66px,14vw,105px)}.hero h1 span{display:inline}.hero h1 span::before{content:" "}.wrap{width:min(100% - 40px,1240px)}.showcased-stock{grid-template-columns:1fr}}
+@media(max-width:530px){.hero h1 span{display:block}.hero h1 span::before{content:none}.wrap{width:calc(100% - 32px)}.projects{grid-template-columns:1fr}#artifacts .card{grid-template-columns:1fr;gap:3px}#artifacts .card > :is(a,.card-links){grid-column:auto;grid-row:auto;justify-self:start;margin-top:6px}.sample-output{padding-inline:11px}}
+
 </style></head><body>
-<a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#main">Sania Irshad<span>.</span></a><div class="navlinks"><a href="#projects">Projects</a><a href="#artifacts">Artifacts</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav></header>
+<a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">SI</span>Sania Irshad</a><div class="navlinks"><a href="#projects">Projects</a><a href="#artifacts">Artifacts</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav></header>
 <main id="main"><div class="hero-shell"><div class="hero wrap">
-  <div><div class="eyebrow">BS Mathematics · Bahauddin Zakariya University</div><h1>Sania Irshad</h1><p class="lead">I use mathematical models to explore uncertainty, predict inventory shortages, and build tools for students.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="#artifacts">View artifacts</a></div></div>
+  <div class="hero-copy"><div class="eyebrow">BS Mathematics · BZU Multan</div><h1>Sania <span>Irshad</span></h1><p class="lead">I build simulations, data models, and study tools that put mathematics to work.</p><div class="actions"><a class="btn primary" href="#projects">Explore projects</a><a class="btn" href="#artifacts">View artifacts</a></div></div>
   <div class="visual">
-    <div class="viz-meta"><strong class="eyebrow">Tesseract projection</strong><span>16 vertices · 32 edges</span></div>
+    <div class="viz-meta"><strong class="eyebrow">Interactive tesseract</strong><span>16 vertices · 32 edges</span></div>
     <canvas id="tesseract" role="img" aria-describedby="tesseract-equation" aria-label="Interactive perspective projection of a four-dimensional hypercube. Drag to rotate it or use the 4D angle slider."></canvas>
     <div class="shape-equation" id="tesseract-equation">
   <span class="shape-equation-label">Equation of the rotated tesseract</span>
@@ -111,7 +167,7 @@ footer{padding:25px 0;color:var(--muted);font-size:.86rem}
 </div></div>
 
 <section id="projects" class="wrap" aria-labelledby="projects-title">
-  <div class="section-head"><div><h2 id="projects-title">Projects</h2><p class="muted">Five demos you can try.</p></div></div>
+  <div class="section-head"><div><h2 id="projects-title">Selected projects</h2><p class="muted">Try five demos in finance, study planning, and campus software.</p></div></div>
   <div class="projects">
     <article class="card showcased-stock">
       <div>
@@ -121,7 +177,7 @@ footer{padding:25px 0;color:var(--muted);font-size:.86rem}
         <div class="card-links"><a class="demo-link" href="artifacts/stock-price-simulator.html">Run the simulator</a><a class="repo" href="#stock-report">Course report</a></div>
       </div>
       <figure class="sample-output">
-        <figcaption>Example output <span>OGDC · 63 trading days · 5,000 paths</span></figcaption>
+        <figcaption>Simulated final price <span>OGDC · 63 trading days · 5,000 paths</span></figcaption><div class="range-plot" aria-hidden="true"><div class="range-track"><span class="range-band"></span><span class="range-median"></span></div><div class="range-axis"><span>200 PKR</span><span>350</span><span>500</span></div></div>
         <dl>
           <div><dt>5th percentile</dt><dd>PKR 242.00</dd></div>
           <div><dt>Median final price</dt><dd>PKR 326.95</dd></div>
@@ -130,25 +186,25 @@ footer{padding:25px 0;color:var(--muted);font-size:.86rem}
       </figure>
     </article>
     <article class="card demo-card">
-      <span class="eyebrow">Hostel maintenance</span>
+      <span class="project-icon" aria-hidden="true">⌂</span><span class="eyebrow">Hostel maintenance</span>
       <h3>SocietyFix Hostel</h3>
       <p>A complaint form for students and a staff desk for tracking maintenance requests.</p>
       <a class="demo-link" href="https://sania-societyfix-hostel.vercel.app/" target="_blank" rel="noopener noreferrer">Open hostel portal</a>
     </article>
     <article class="card demo-card">
-      <span class="eyebrow">Study planning</span>
+      <span class="project-icon" aria-hidden="true">▦</span><span class="eyebrow">Study planning</span>
       <h3>Campus Planner</h3>
       <p>A seven-day study schedule based on deadlines, exam priorities, and available hours.</p>
       <a class="demo-link" href="https://awylugcknjhy5gjyeg4d5f.streamlit.app/" target="_blank" rel="noopener noreferrer">Open study planner</a>
     </article>
     <article class="card demo-card">
-      <span class="eyebrow">Exam practice</span>
+      <span class="project-icon" aria-hidden="true">ƒ</span><span class="eyebrow">Exam practice</span>
       <h3>Math Exam Coach</h3>
       <p>Choose a mathematics topic and get a worked example, a hint, or a practice question.</p>
       <a class="demo-link" href="https://sania-math-coach.app.n8n.cloud/form/math-exam-coach" target="_blank" rel="noopener noreferrer">Open practice form</a>
     </article>
     <article class="card demo-card">
-      <span class="eyebrow">Bilingual revision</span>
+      <span class="project-icon" aria-hidden="true">Aa</span><span class="eyebrow">Bilingual revision</span>
       <h3>Math Revision Coach</h3>
       <p>Ask for a worked solution, a quiz, or feedback in simple English or Roman Urdu.</p>
       <a class="demo-link" href="https://math-revision-coach.zapier.app/" target="_blank" rel="noopener noreferrer">Open revision chatbot</a>
