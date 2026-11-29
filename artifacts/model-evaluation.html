@@ -6,6 +6,14 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Holdout model comparison"><table><caption>Reported operating points from the project CSV</caption><thead><tr><th scope="col">Model</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">ROC-AUC</th><th scope="col">False alerts</th><th scope="col">Missed positives</th><th scope="col">Correct alerts</th></tr></thead><tbody><tr><th scope="row">Logistic Regression</th><td>3.73%</td><td>51.41%</td><td>0.511</td><td>7,041</td><td>258</td><td>273</td></tr><tr><th scope="row">Decision Tree</th><td>3.60%</td><td>61.77%</td><td>0.488</td><td>8,788</td><td>203</td><td>328</td></tr><tr><th scope="row">Random Forest</th><td>0.00%</td><td>0.00%</td><td>0.488</td><td>16</td><td>531</td><td>0</td></tr><tr><th scope="row">No alerts (baseline)</th><td>—</td><td>0.00%</td><td>—</td><td>0</td><td>531</td><td>0</td></tr></tbody></table></div>
 <p>Logistic Regression flagged 7,314 rows. Of those, 7,041 were false alerts, or about 26 false alerts per correctly flagged case. Decision Tree caught 55 more positives and also raised 1,747 more false alerts. Random Forest caught zero positives at its reported operating point. The no-alert baseline reaches 96.33% accuracy because most labels are negative. The reported ROC-AUC values cluster near 0.5.</p>
 <p><a href="https://github.com/Sania1125/fmcg-stockout-prediction-using-machine-learning-/blob/main/model_comparison.csv">Source comparison CSV</a></p></section>
+<section id="recorded-stockouts"><h2>Validate the label against recorded stockouts</h2>
+<p><strong>Status: ready to run on compatible records.</strong> FreshRetailNet-50K publishes recorded hourly stock status and sales, but its public schema lacks compatible on-hand inventory quantities. It can support a separate study of recorded stockouts, while daily on-hand inventory is needed to reproduce this project’s proxy for the same products and dates.</p>
+<p>Use an anonymized daily export with one row per store, SKU and calendar date. Record <code>stockout_recorded</code> independently from inventory and sales, using 1 for a recorded stockout and 0 for a confirmed stockout-free day. Omit days with unknown status. Use comparable inventory and sales units and the same inventory snapshot timing as in the original proxy.</p>
+<p>CSV header: <code>date,store_id,sku,on_hand,units_sold,stockout_recorded</code>. Use YYYY-MM-DD dates and IDs without commas. The file stays in your browser.</p>
+<label>Recorded stockout CSV <input id="recorded-file" type="file" accept=".csv,text/csv"></label>
+<output id="recorded-result" role="status">Choose a compatible CSV to compare the two labels.</output>
+<p>The audit compares the next seven calendar days after each date, excludes incomplete windows, and counts agreement, proxy-only positives, and recorded-only positives. The results measure label agreement. Consecutive windows overlap, and the audit does not evaluate the trained classifier.</p>
+<a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K">FreshRetailNet-50K dataset schema</a></section>
 <section id="thresholds"><h2>Precision, recall, and thresholds</h2><p>The comparison CSV contains one operating point per model. To measure how precision and recall change with the threshold, use one score per labelled validation row. A higher cutoff generally sends fewer alerts and can miss more positives. Measure precision at the alert volume a warehouse team can review and compare average precision with the positive-label rate.</p>
 <p>Try a validation score export with headers <code>label,score</code>. Use binary labels and scores from 0 to 1. The file is processed in this browser.</p>
 <label>Validation score CSV <input id="scores" type="file" accept=".csv,text/csv"></label>
@@ -61,6 +69,63 @@ el('scores').addEventListener('change',async event=>{
     evaluateThreshold();
   }catch(error){
     if(el('scores').files[0]===file)el('threshold-result').textContent=error.message;
+  }
+});
+
+function compareLabels(csv) {
+  const lines = csv.replace(/^\uFEFF/, '').trim().split(/\r?\n/);
+  const header = 'date,store_id,sku,on_hand,units_sold,stockout_recorded';
+  if (lines.shift()?.trim() !== header || !lines.length) throw Error('Use the required header and include data rows.');
+  const groups = new Map();
+  const dayMs = 86400000;
+  lines.forEach((line, index) => {
+    const parts = line.split(',').map(value => value.trim());
+    const [date, store, sku, stock, sold, event] = parts;
+    const time = Date.parse(date + 'T00:00:00Z');
+    const integer = value => /^\d+$/.test(value) && Number.isSafeInteger(Number(value));
+    if (parts.length !== 6 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(time) ||
+        new Date(time).toISOString().slice(0,10) !== date || !store || !sku ||
+        !integer(stock) || !integer(sold) || !/^[01]$/.test(event)) {
+      throw Error('Invalid record on CSV line ' + (index + 2) + '.');
+    }
+    const key = JSON.stringify([store, sku]), day = time / dayMs;
+    if (!groups.has(key)) groups.set(key, new Map());
+    const dates = groups.get(key);
+    if (dates.has(day)) throw Error('Duplicate store, SKU and date on CSV line ' + (index + 2) + '.');
+    dates.set(day, {proxy: Number(stock) <= Number(sold), actual: event === '1'});
+  });
+  const totals = {both:0, proxyOnly:0, actualOnly:0, neither:0, excluded:0};
+  for (const dates of groups.values()) {
+    for (const day of dates.keys()) {
+      const week = Array.from({length:7}, (_,i) => dates.get(day+i+1));
+      if (week.some(row => !row)) {totals.excluded++; continue;}
+      const proxy = week.some(row => row.proxy);
+      const actual = week.some(row => row.actual);
+      totals[proxy ? (actual?'both':'proxyOnly') : (actual?'actualOnly':'neither')]++;
+    }
+  }
+  return totals;
+}
+
+document.getElementById('recorded-file').addEventListener('change', async event => {
+  const input = event.currentTarget, file = input.files[0], output = document.getElementById('recorded-result');
+  output.textContent = 'Choose a compatible CSV to compare the two labels.';
+  if (!file) return;
+  try {
+    if (file.size > 10000000) throw Error('Use a CSV of 10 MB or less.');
+    const csv = await file.text();
+    if (input.files[0] !== file) return;
+    const {both,proxyOnly,actualOnly,neither,excluded} = compareLabels(csv);
+    const total = both+proxyOnly+actualOnly+neither;
+    const percent = (part,whole) => whole ? (100*part/whole).toFixed(2)+'%' : 'undefined';
+    output.textContent = total ? [
+      total+' complete windows; '+excluded+' incomplete windows excluded.',
+      'Recorded prevalence '+percent(both+actualOnly,total)+'; proxy prevalence '+percent(both+proxyOnly,total)+'.',
+      'Both positive '+both+'; proxy only '+proxyOnly+'; recorded only '+actualOnly+'; both negative '+neither+'.',
+      'Proxy precision '+percent(both,both+proxyOnly)+'; proxy recall '+percent(both,both+actualOnly)+'.'
+    ].join(' ') : 'No complete seven-day windows. '+excluded+' incomplete windows excluded.';
+  } catch(error) {
+    if(input.files[0] === file) output.textContent = error.message;
   }
 });
 </script></body></html>
