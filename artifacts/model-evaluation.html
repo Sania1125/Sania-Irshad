@@ -7,10 +7,13 @@
 <p>Logistic Regression flagged 7,314 rows. Of those, 7,041 were false alerts, or about 26 false alerts per correctly flagged case. Decision Tree caught 55 more positives and also raised 1,747 more false alerts. Random Forest caught zero positives at its reported operating point. The no-alert baseline reaches 96.33% accuracy because most labels are negative. The reported ROC-AUC values cluster near 0.5.</p>
 <p><a href="https://github.com/Sania1125/fmcg-stockout-prediction-using-machine-learning-/blob/main/model_comparison.csv">Source comparison CSV</a></p></section>
 <section id="recorded-stockouts"><h2>Validate the label against recorded stockouts</h2>
-<p><strong>Status: ready to run on compatible records.</strong> FreshRetailNet-50K publishes recorded hourly stock status and sales, but its public schema lacks compatible on-hand inventory quantities. It can support a separate study of recorded stockouts, while daily on-hand inventory is needed to reproduce this project’s proxy for the same products and dates.</p>
-<p>Use an anonymized daily export with one row per store, SKU and calendar date. Record <code>stockout_recorded</code> independently from inventory and sales, using 1 for a recorded stockout and 0 for a confirmed stockout-free day. Omit days with unknown status. Use comparable inventory and sales units and the same inventory snapshot timing as in the original proxy.</p>
+<p><strong>Validation status: independent warehouse comparison pending.</strong> FreshRetailNet-50K publishes recorded hourly stock status and sales, but its public schema lacks compatible on-hand inventory quantities. It can support a separate study of recorded stockouts, while daily on-hand inventory is needed to reproduce this project’s proxy for the same products and dates.</p>
+<p>The synthetic holdout contains <strong>531 proxy positives and 13,949 proxy negatives</strong> (3.67% positive, approximately 26.27 negatives per positive). These totals reconcile across all six rows in the comparison CSV. They describe the class balance of the derived target, while the share of actual stockouts is unknown for that data.</p>
+<p>For example, inventory of 5 units and sales of 5 units trigger the rule even if every customer was served. Inventory and sales of zero also trigger the rule, so independently recorded event status is needed to interpret the label.</p>
+<p>Use an anonymized daily export with one row per store, SKU and calendar date. Record <code>stockout_recorded</code> independently from inventory and sales, using 1 for a recorded stockout and 0 for a confirmed stockout-free day. Omit days with unknown status, including closures with no availability observation. Define the stockout event consistently across the export. Use comparable inventory and sales units and the same inventory snapshot timing as in the original proxy.</p>
 <p>CSV header: <code>date,store_id,sku,on_hand,units_sold,stockout_recorded</code>. Use YYYY-MM-DD dates and IDs without commas. The file stays in your browser.</p>
 <label>Recorded stockout CSV <input id="recorded-file" type="file" accept=".csv,text/csv"></label>
+<button id="recorded-example" type="button">Try an illustrative example</button>
 <output id="recorded-result" role="status">Choose a compatible CSV to compare the two labels.</output>
 <p>The audit compares the next seven calendar days after each date, excludes incomplete windows, and counts agreement, proxy-only positives, and recorded-only positives. The results measure label agreement. Consecutive windows overlap, and the audit does not evaluate the trained classifier.</p>
 <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K">FreshRetailNet-50K dataset schema</a></section>
@@ -115,17 +118,29 @@ document.getElementById('recorded-file').addEventListener('change', async event 
     if (file.size > 10000000) throw Error('Use a CSV of 10 MB or less.');
     const csv = await file.text();
     if (input.files[0] !== file) return;
-    const {both,proxyOnly,actualOnly,neither,excluded} = compareLabels(csv);
+    output.textContent = 'Uploaded records. ' + formatLabelAudit(compareLabels(csv));
+  } catch(error) {
+    if(input.files[0] === file) output.textContent = error.message;
+  }
+});
+function formatLabelAudit({both,proxyOnly,actualOnly,neither,excluded}) {
     const total = both+proxyOnly+actualOnly+neither;
     const percent = (part,whole) => whole ? (100*part/whole).toFixed(2)+'%' : 'undefined';
-    output.textContent = total ? [
+    return total ? [
       total+' complete windows; '+excluded+' incomplete windows excluded.',
       'Recorded prevalence '+percent(both+actualOnly,total)+'; proxy prevalence '+percent(both+proxyOnly,total)+'.',
       'Both positive '+both+'; proxy only '+proxyOnly+'; recorded only '+actualOnly+'; both negative '+neither+'.',
       'Proxy precision '+percent(both,both+proxyOnly)+'; proxy recall '+percent(both,both+actualOnly)+'.'
     ].join(' ') : 'No complete seven-day windows. '+excluded+' incomplete windows excluded.';
-  } catch(error) {
-    if(input.files[0] === file) output.textContent = error.message;
+}
+document.getElementById('recorded-example').addEventListener('click', () => {
+  document.getElementById('recorded-file').value = '';
+  const rows = ['date,store_id,sku,on_hand,units_sold,stockout_recorded'];
+  for (let day = 1; day <= 10; day++) {
+    rows.push('2026-01-' + String(day).padStart(2,'0') + ',A,X,' +
+      (day === 2 ? '2' : '12') + ',2,' + (day === 9 ? '1' : '0'));
   }
+  document.getElementById('recorded-result').textContent =
+    'Illustrative records only. ' + formatLabelAudit(compareLabels(rows.join('\n')));
 });
 </script></body></html>
