@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Model Evaluation | Sania Irshad</title><style>
+:root{color-scheme:dark;font:16px/1.65 system-ui,sans-serif;color:#edf3ff;background:#090e19}*{box-sizing:border-box}main{width:min(100% - 32px,1000px);margin:auto;padding:28px 0 65px}a{color:#b8d3ff;text-underline-offset:3px}header{padding:10px 0 24px;border-bottom:1px solid #293957}h1{font-size:clamp(36px,6vw,64px);line-height:1.06;letter-spacing:-.052em;margin:15px 0}h2{font-size:clamp(22px,4vw,34px);line-height:1.16;letter-spacing:-.025em;margin:0 0 10px}h3{margin:20px 0 4px}p,li{color:#bccae0}section{padding:23px;margin-top:17px;background:#111b2e;border:1px solid #2c3c59;border-radius:13px}section p:last-child{margin-bottom:0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}caption{text-align:left;color:#bccae0;padding-bottom:8px}th,td{border-bottom:1px solid #33425a;text-align:left;padding:8px 10px;white-space:nowrap}thead th{color:#bfdaff;font-size:.89rem}.fields{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}label{display:grid;gap:4px}input{font:inherit;max-width:100%;accent-color:#b7d3ff}input[type=number]{width:140px;border:1px solid #4a6084;border-radius:6px;background:#0c1424;color:inherit;padding:6px 9px}output{display:block;color:#c3dcff;font-weight:650;margin-top:8px}code{overflow-wrap:anywhere;color:#c5ddff}a:focus-visible,input:focus-visible,.scroll:focus-visible{outline:2px solid #bdd8ff;outline-offset:4px}
+</style></head><body><main>
+<header><a href="../#stockout-project">Back to portfolio</a><h1>Model evaluation</h1><p>Evidence, limitations, and follow-up tests for my stockout predictor and stock-price simulator.</p></header>
+<section id="stockout"><h2>Seven-day stockout prediction</h2><p>The reported chronological holdout contains <strong>531 positive labels out of 14,480 rows (3.67%)</strong>. For the same product and store, a positive label means recorded inventory was less than or equal to units sold at least once in the next seven days. This is a proxy in synthetic retail data. Recorded sales can be limited by available stock, and inventory equal to sales does not establish that unmet demand occurred.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Holdout model comparison"><table><caption>Reported operating points from the project CSV</caption><thead><tr><th scope="col">Model</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">ROC-AUC</th><th scope="col">False alerts</th><th scope="col">Missed positives</th><th scope="col">Correct alerts</th></tr></thead><tbody><tr><th scope="row">Logistic Regression</th><td>3.73%</td><td>51.41%</td><td>0.511</td><td>7,041</td><td>258</td><td>273</td></tr><tr><th scope="row">Decision Tree</th><td>3.60%</td><td>61.77%</td><td>0.488</td><td>8,788</td><td>203</td><td>328</td></tr><tr><th scope="row">Random Forest</th><td>0.00%</td><td>0.00%</td><td>0.488</td><td>16</td><td>531</td><td>0</td></tr><tr><th scope="row">No alerts (baseline)</th><td>—</td><td>0.00%</td><td>—</td><td>0</td><td>531</td><td>0</td></tr></tbody></table></div>
+<p>Logistic Regression flagged 7,314 rows. Of those, 7,041 were false alerts, or about 26 false alerts per correctly flagged case. Decision Tree caught 55 more positives and also raised 1,747 more false alerts. Random Forest caught zero positives at its reported operating point. The no-alert baseline reaches 96.33% accuracy because most labels are negative. The reported ROC-AUC values cluster near 0.5.</p>
+<p><a href="https://github.com/Sania1125/fmcg-stockout-prediction-using-machine-learning-/blob/main/model_comparison.csv">Source comparison CSV</a></p></section>
+<section id="thresholds"><h2>Precision, recall, and thresholds</h2><p>The comparison CSV contains one operating point per model. To measure how precision and recall change with the threshold, use one score per labelled validation row. A higher cutoff generally sends fewer alerts and can miss more positives. Measure precision at the alert volume a warehouse team can review and compare average precision with the positive-label rate.</p>
+<p>Try a validation score export with headers <code>label,score</code>. Use binary labels and scores from 0 to 1. The file is processed in this browser.</p>
+<label>Validation score CSV <input id="scores" type="file" accept=".csv,text/csv"></label>
+<label>Alert threshold <input id="threshold" type="range" min="0" max="1" step=".01" value=".5"><span id="threshold-value">0.50</span></label>
+<output id="threshold-result" role="status">Load validation scores to calculate results.</output>
+<h3>Chronological validation</h3><p>The reported evaluation uses a chronological holdout. For the next run, train on the earliest dates, tune thresholds on a later validation window, and test once on the newest dates. Purge examples whose seven-day label window crosses a split boundary. Fit preprocessing and any class weighting or resampling on training data only. Compare all three models on the same windows, and check the proxy against recorded stockout incidents when such data is available.</p></section>
+<section id="alert-cost"><h2>Financial impact of false alerts</h2><p>Estimate the cost of each model’s reported alerts using <strong>false alerts × cost per false alert + missed cases × cost per missed case</strong>. False-alert costs can include staff review time, unnecessary orders, and carrying costs. Missed-case costs can include lost contribution margin and emergency replenishment.</p>
+<div class="fields"><label>False alert cost (PKR)<input id="false-cost" type="number" min="0" step="any" value="50"></label><label>Missed case cost (PKR)<input id="missed-cost" type="number" min="0" step="any" value="2000"></label></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Illustrative alert costs"><table><caption>Illustrative costs on the reported holdout</caption><thead><tr><th scope="col">Model or baseline</th><th scope="col">Estimated total (PKR)</th></tr></thead><tbody><tr><th scope="row">Logistic Regression</th><td id="cost-0"></td></tr><tr><th scope="row">Decision Tree</th><td id="cost-1"></td></tr><tr><th scope="row">Random Forest</th><td id="cost-2"></td></tr><tr><th scope="row">No alerts (baseline)</th><td id="cost-3"></td></tr></tbody></table></div>
+<p>Under this two-cost model, Logistic Regression beats the no-alert baseline only when a missed case costs more than 25.79 times a false alert. Use warehouse cost estimates before choosing a threshold. The defaults are hypothetical and the holdout uses synthetic data.</p></section>
+<section id="simulation"><h2>Stock-price simulation assumptions</h2><ul><li>Geometric Brownian motion assumes constant drift and volatility within each scenario and independent, normally distributed daily log-return increments. Prices stay positive.</li><li>Calibration uses historical closing prices, daily log returns, and 252 trading days per year. The latest close in the fitting window is the starting price. Manual mode lets visitors enter their own drift and volatility.</li><li>Simulated percentiles are conditional on the model inputs. The model does not capture jumps, changing volatility, liquidity constraints, transaction costs, or every corporate action.</li><li>The simulator includes a historical holdout that fits the model using closes before the cutoff and compares its price bands with subsequent closes. The report documents return diagnostics and the limits of the normality assumption.</li></ul><a href="stock-price-simulator.html">Open the simulator and validation tools</a></section>
+</main><script>
+const modelCounts=[[7041,258],[8788,203],[16,531],[0,531]];
+const el=id=>document.getElementById(id);
+function updateCost(){
+  const costs=[el('false-cost'),el('missed-cost')];
+  const valid=costs.every(input=>input.value!==''&&input.validity.valid&&Number.isFinite(input.valueAsNumber));
+  modelCounts.forEach(([fp,fn],i)=>{
+    const total=fp*costs[0].valueAsNumber+fn*costs[1].valueAsNumber;
+    el('cost-'+i).textContent=valid&&Number.isFinite(total)?total.toLocaleString('en-PK',{maximumFractionDigits:2}):'—';
+  });
+}
+['false-cost','missed-cost'].forEach(id=>el(id).addEventListener('input',updateCost));
+updateCost();
+let scores=[];
+function evaluateThreshold(){
+  const threshold=Number(el('threshold').value);
+  el('threshold-value').textContent=threshold.toFixed(2);
+  if(!scores.length)return;
+  let positives=0,alerts=0,tp=0;
+  for(const [label,score] of scores){
+    positives+=label;
+    if(score>=threshold){alerts++;tp+=label;}
+  }
+  const percent=(n,d)=>d?(100*n/d).toFixed(2)+'%':'undefined';
+  el('threshold-result').textContent='Precision '+percent(tp,alerts)+' · Recall '+percent(tp,positives)+' · '+alerts+' alerts · '+(alerts-tp)+' false alerts · '+(positives-tp)+' missed positives';
+}
+el('threshold').addEventListener('input',evaluateThreshold);
+el('scores').addEventListener('change',async event=>{
+  scores=[];
+  const file=event.currentTarget.files[0];
+  el('threshold-result').textContent='Load validation scores to calculate results.';
+  if(!file)return;
+  try{
+    const lines=(await file.text()).trim().split(/\r?\n/);
+    if(el('scores').files[0]!==file)return;
+    if(lines.shift().trim().toLowerCase()!=='label,score'||!lines.length)throw Error('Use headers label,score and include at least one data row.');
+    scores=lines.map((line,index)=>{
+      const [label,score,...extra]=line.split(',').map(value=>value.trim());
+      if(!/^[01]$/.test(label)||!score||extra.length||!Number.isFinite(Number(score))||Number(score)<0||Number(score)>1)throw Error('Invalid label or score on line '+(index+2)+'.');
+      return [Number(label),Number(score)];
+    });
+    evaluateThreshold();
+  }catch(error){
+    if(el('scores').files[0]===file)el('threshold-result').textContent=error.message;
+  }
+});
+</script></body></html>

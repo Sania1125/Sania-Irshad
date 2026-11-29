@@ -221,7 +221,7 @@ h2{font:720 clamp(33px,4.4vw,57px)/1.06 system-ui,sans-serif;letter-spacing:-.06
         <span class="eyebrow">Stochastic calculus</span>
         <h3>Stock Price Scenario Simulator</h3>
         <p>Run a Monte Carlo simulation on historical Pakistan Stock Exchange data. Change the time horizon and compare price paths, percentile bands, and downside risk.</p>
-        <div class="card-links"><a class="demo-link" href="artifacts/stock-price-simulator.html">Run the simulator</a><a class="repo" href="#stock-report">Course report</a></div>
+        <div class="card-links"><a class="demo-link" href="artifacts/stock-price-simulator.html">Run the simulator</a><a class="repo" href="#stock-report">Course report</a><a class="repo" href="artifacts/model-evaluation.html#simulation">Model assumptions</a></div>
       </div>
       <figure class="sample-output">
         <figcaption>Simulated final price <span>OGDC · 63 trading days · 5,000 paths</span></figcaption><div class="range-plot" aria-hidden="true"><div class="range-track"><span class="range-band"></span><span class="range-median"></span></div><div class="range-axis"><span>200 PKR</span><span>350</span><span>500</span></div></div>
@@ -246,7 +246,7 @@ h2{font:720 clamp(33px,4.4vw,57px)/1.06 system-ui,sans-serif;letter-spacing:-.06
           <div><dt>Precision</dt><dd>3.73%</dd></div>
           <div><dt>ROC-AUC</dt><dd>0.511</dd></div>
         </dl>
-        <p class="muted">The prototype detected some at-risk cases, with a high false-alert rate. It still needs validation on real warehouse data.</p>
+        <p class="muted">7,041 of 7,314 alerts were false positives on the synthetic holdout.</p><a class="repo" href="artifacts/model-evaluation.html#stockout">Compare models, thresholds, and alert costs</a>
       </figure>
     </article>
     <article class="card demo-card">
