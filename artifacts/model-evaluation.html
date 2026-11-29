@@ -18,6 +18,8 @@
 <h3>Direct agreement test on matched records</h3>
 <p>Use an anonymized daily export with one row per store, SKU and calendar date. Record <code>stockout_recorded</code> independently from inventory and sales, using 1 for a recorded stockout and 0 for a confirmed stockout-free day. Omit days with unknown status, including closures with no availability observation. Define the stockout event consistently across the export. Use comparable inventory and sales units and the same inventory snapshot timing as in the original proxy.</p>
 <p>CSV header: <code>date,store_id,sku,on_hand,units_sold,stockout_recorded</code>. Use YYYY-MM-DD dates and IDs without commas. The file stays in your browser.</p>
+<p><a href="data:text/csv;charset=utf-8,date%2Cstore_id%2Csku%2Con_hand%2Cunits_sold%2Cstockout_recorded%0A" download="stockout-validation-template.csv">Download blank validation CSV</a></p>
+<p>Request the inventory and sales export together with an independent availability or stockout log covering the same stores, products, and days. Use anonymized store and SKU IDs consistently across sources. The audit needs at least eight consecutive documented days for a store–SKU pair to score one seven-day window. Keep all available eligible dates for a meaningful pilot, and report coverage and exclusions alongside agreement.</p>
 <label>Recorded stockout CSV <input id="recorded-file" type="file" accept=".csv,text/csv"></label>
 <button id="recorded-example" type="button">Try an illustrative example</button>
 <output id="recorded-result" role="status">Choose a compatible CSV to compare the two labels.</output>
