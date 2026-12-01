@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfolio risk analysis of ten Pakistan Stock Exchange commercial banks using GBM, Markowitz optimization and a GNN.">
+<title>PSX Commercial Banks | Portfolio Risk</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1721;--panel:#132632;--line:#2a424d;--text:#f2f6f3;--muted:#b9cbd1;--mint:#9de8c7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}a{color:var(--mint)}a:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+main{max-width:1120px;margin:auto;padding:0 24px 48px}.hero{padding:clamp(36px,8vw,95px) 0 34px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--mint);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2.55rem,7vw,5.2rem);line-height:1.02;max-width:820px;letter-spacing:-.055em;margin:12px 0 18px}h2{letter-spacing:-.035em;font-size:clamp(1.6rem,4vw,2.3rem);margin:0 0 10px}p{max-width:72ch;color:var(--muted)}.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}.button{padding:9px 15px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:650}.button.primary{background:var(--mint);color:#102b27}.facts{display:flex;gap:12px 26px;flex-wrap:wrap;margin:24px 0 0;color:var(--muted)}.facts b{color:var(--text)}section{padding:30px 0;border-bottom:1px solid var(--line)}.controls{display:flex;flex-wrap:wrap;gap:12px 20px;margin:20px 0}select{font:inherit;color:inherit;background:var(--panel);padding:5px 8px;border:1px solid var(--line);border-radius:6px;margin-left:6px}.chart{padding:20px;margin:0 0 24px;background:var(--panel);border:1px solid var(--line);border-radius:12px;list-style:none}.chart li{display:grid;grid-template-columns:minmax(104px,1fr) 3fr 60px;align-items:center;gap:10px;margin:9px 0}.chart li[hidden]{display:none}.track{height:13px;background:#253c46;border-radius:9px}.track i{display:block;height:100%;background:#7dc9ad;border-radius:9px}.chart strong{text-align:right}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}thead th{color:var(--mint);background:var(--panel);font-size:.86rem}tbody tr:last-child>*{border-bottom:0}.note{font-size:.92rem}.sources{padding-left:19px}footer p{font-size:.9rem}@media(max-width:500px){main{padding-inline:15px}.chart{padding:14px}.chart li{font-size:.85rem;grid-template-columns:95px 1fr 50px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="eyebrow">Portfolio Theory and Risk Management</div>
+<h1>Portfolio risk in PSX commercial banks</h1>
+<p>A 21-session comparison of historical, persistence and graph neural network volatility forecasts across equal-weight and Markowitz portfolios.</p>
+<div class="links">
+<a class="button primary" href="https://colab.research.google.com/github/Sania1125/Sania-Irshad/blob/main/artifacts/psx-portfolio-risk/PSX_Bank_Portfolio_Risk_and_GNN.ipynb">Open notebook in Colab</a>
+<a class="button" href="https://github.com/Sania1125/Sania-Irshad/tree/main/artifacts/psx-portfolio-risk">GitHub source</a>
+</div>
+<div class="facts"><span><b>10</b> banks</span><span><b>248</b> trading sessions</span><span><b>20,000</b> paths per model</span><span>Dec 2025–Nov 2026</span></div>
+</header>
+<section aria-labelledby="risk">
+<h2 id="risk">Simulated portfolio risk</h2>
+<p>VaR is a loss threshold. Expected Shortfall (ES) averages losses in the tail beyond the selected confidence level. The monthly Sharpe ratio uses the classroom assumption of a 0% risk-free rate.</p>
+<div class="controls"><label>Portfolio <select id="portfolio"><option>Equal weight</option><option>Markowitz max Sharpe</option></select></label><label>Chart metric <select id="metric"><option>VaR 95%</option><option>VaR 99%</option></select></label></div>
+<ul class="chart" aria-label="Value at Risk comparison"><li data-portfolio="Equal weight" data-metric="VaR 95%"><span>Historical GBM</span><div class="track"><i style="width:61.65%"></i></div><strong>12.33%</strong></li><li data-portfolio="Equal weight" data-metric="VaR 99%"><span>Historical GBM</span><div class="track"><i style="width:86.17%"></i></div><strong>17.23%</strong></li><li data-portfolio="Equal weight" data-metric="VaR 95%"><span>Persistence GBM</span><div class="track"><i style="width:42.64%"></i></div><strong>8.53%</strong></li><li data-portfolio="Equal weight" data-metric="VaR 99%"><span>Persistence GBM</span><div class="track"><i style="width:60.87%"></i></div><strong>12.17%</strong></li><li data-portfolio="Equal weight" data-metric="VaR 95%"><span>GNN GBM</span><div class="track"><i style="width:36.04%"></i></div><strong>7.21%</strong></li><li data-portfolio="Equal weight" data-metric="VaR 99%"><span>GNN GBM</span><div class="track"><i style="width:51.71%"></i></div><strong>10.34%</strong></li><li data-portfolio="Markowitz max Sharpe" data-metric="VaR 95%"><span>Historical GBM</span><div class="track"><i style="width:61.95%"></i></div><strong>12.39%</strong></li><li data-portfolio="Markowitz max Sharpe" data-metric="VaR 99%"><span>Historical GBM</span><div class="track"><i style="width:88.59%"></i></div><strong>17.72%</strong></li><li data-portfolio="Markowitz max Sharpe" data-metric="VaR 95%"><span>Persistence GBM</span><div class="track"><i style="width:41.63%"></i></div><strong>8.33%</strong></li><li data-portfolio="Markowitz max Sharpe" data-metric="VaR 99%"><span>Persistence GBM</span><div class="track"><i style="width:61.67%"></i></div><strong>12.33%</strong></li><li data-portfolio="Markowitz max Sharpe" data-metric="VaR 95%"><span>GNN GBM</span><div class="track"><i style="width:32.03%"></i></div><strong>6.41%</strong></li><li data-portfolio="Markowitz max Sharpe" data-metric="VaR 99%"><span>GNN GBM</span><div class="track"><i style="width:48.67%"></i></div><strong>9.73%</strong></li></ul>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Monthly risk metrics">
+<table><thead><tr><th scope="col">Simulation</th><th scope="col">Expected return</th><th scope="col">Volatility</th><th scope="col">Sharpe</th><th scope="col">Mean max drawdown</th><th scope="col">95th pct max drawdown</th><th scope="col">VaR 95%</th><th scope="col">ES 95%</th><th scope="col">VaR 99%</th><th scope="col">ES 99%</th></tr></thead><tbody><tr data-portfolio="Equal weight"><th scope="row">Historical GBM</th><td>0.79%</td><td>8.34%</td><td>0.095</td><td>7.79%</td><td>15.00%</td><td>12.33%</td><td>15.24%</td><td>17.23%</td><td>19.44%</td></tr><tr data-portfolio="Equal weight"><th scope="row">Persistence GBM</th><td>0.79%</td><td>5.86%</td><td>0.135</td><td>5.44%</td><td>10.57%</td><td>8.53%</td><td>10.69%</td><td>12.17%</td><td>13.82%</td></tr><tr data-portfolio="Equal weight"><th scope="row">GNN GBM</th><td>0.79%</td><td>4.98%</td><td>0.159</td><td>4.60%</td><td>9.02%</td><td>7.21%</td><td>9.09%</td><td>10.34%</td><td>11.84%</td></tr><tr data-portfolio="Markowitz max Sharpe"><th scope="row">Historical GBM</th><td>2.30%</td><td>9.40%</td><td>0.245</td><td>8.10%</td><td>15.72%</td><td>12.39%</td><td>15.74%</td><td>17.72%</td><td>20.56%</td></tr><tr data-portfolio="Markowitz max Sharpe"><th scope="row">Persistence GBM</th><td>2.30%</td><td>6.70%</td><td>0.344</td><td>5.61%</td><td>11.03%</td><td>8.33%</td><td>10.83%</td><td>12.33%</td><td>14.48%</td></tr><tr data-portfolio="Markowitz max Sharpe"><th scope="row">GNN GBM</th><td>2.30%</td><td>5.45%</td><td>0.422</td><td>4.44%</td><td>8.79%</td><td>6.41%</td><td>8.51%</td><td>9.73%</td><td>11.59%</td></tr></tbody></table>
+</div>
+</section>
+<section aria-labelledby="validation">
+<h2 id="validation">Which forecast performed better?</h2>
+<p>The persistence baseline forecast volatility more accurately on the held-out dates. Its RMSE was <b>2.64 percentage points</b> compared with <b>6.18</b> for the GCN. The GNN simulation used lower volatility estimates and therefore produced lower equal-weight VaR. The study did not validate VaR accuracy on future portfolio losses.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Volatility forecast test scores"><table><thead><tr><th scope="col">Model</th><th scope="col">Test sample</th><th scope="col">Origins</th><th scope="col">RMSE</th><th scope="col">MAE</th></tr></thead><tbody><tr><th scope="row">GCN</th><td>All test origins (overlapping)</td><td>46</td><td>6.18%</td><td>5.24%</td></tr><tr><th scope="row">Persistence</th><td>All test origins (overlapping)</td><td>46</td><td>2.64%</td><td>2.06%</td></tr><tr><th scope="row">GCN</th><td>Spaced test origins</td><td>3</td><td>5.27%</td><td>4.73%</td></tr><tr><th scope="row">Persistence</th><td>Spaced test origins</td><td>3</td><td>2.56%</td><td>1.98%</td></tr></tbody></table></div>
+</section>
+<section aria-labelledby="method">
+<h2 id="method">Data and methods</h2>
+<p>The study used daily adjusted PSX price data from SuperX for UBL, MEBL, MCB, HBL, NBP, SCBPL, ABL, BAFL, BAHL and AKBL. Cash dividends were excluded. Simulations used correlated Geometric Brownian Motion with Cholesky decomposition. Markowitz weights were long-only and fully invested. The GNN used rolling stock features and correlation-based edges, with a chronological test and a gap to keep training targets out of the test period.</p>
+<p class="note">The year-long sample yielded only three spaced test origins. Estimated correlations and tail risks may change with market conditions.</p>
+<ul class="sources"><li><a href="https://www.bsl.com.pk/sectors/commercial-banks/">Commercial banks market-cap ranking</a></li><li><a href="https://superx.pk/blog/psx-historical-data-download-csv/">Data provider and adjustment method</a></li><li><a href="https://dps.psx.com.pk/download/attachment/273940-1.pdf">PSX notice for the Bank Alfalah split</a></li></ul>
+</section>
+<footer><p>Academic project by Sania Irshad · Bahauddin Zakariya University, Multan</p></footer>
+</main>
+<script>
+const portfolio = document.querySelector('#portfolio');
+const metric = document.querySelector('#metric');
+function update() {
+  document.querySelectorAll('[data-portfolio]').forEach(item => {
+    item.hidden = item.dataset.portfolio !== portfolio.value ||
+      (item.dataset.metric && item.dataset.metric !== metric.value);
+  });
+}
+portfolio.addEventListener('change', update);
+metric.addEventListener('change', update);
+update();
+</script>
+</body>
+</html>
